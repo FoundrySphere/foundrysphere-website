@@ -60,10 +60,63 @@
  ]
 }
 </script>
+
+<style>
+/* Homepage brand refresh: official logo, vivid industrial palette and polished surfaces. */
+:root{--fs-navy:#07182e;--fs-blue:#123b63;--fs-orange:#f47721;--fs-green:#138b5b;--fs-muted:#60738b}
+.fs-top{background:linear-gradient(100deg,#061326,#123b63)!important;color:#e1ebf7!important;border-bottom:2px solid #f47721!important}
+.fs-top a{color:#fff!important}
+.fs-header{background:rgba(255,255,255,.97)!important;border-bottom:1px solid #dce5f0!important;box-shadow:0 8px 26px #07182e12!important;backdrop-filter:blur(14px)}
+.fs-logo{width:220px!important;max-width:30vw!important;max-height:70px!important;object-fit:contain!important}
+.fs-links a{color:#173657!important;font-weight:750!important;font-size:13px!important}
+.fs-links a:hover{color:#f47721!important}
+.fs-btn{border-radius:12px!important;font-weight:800!important;padding:11px 15px!important;box-shadow:0 5px 15px #07182e0c}
+.fs-btn-orange{background:linear-gradient(135deg,#f47721,#ff9d3d)!important;box-shadow:0 9px 22px #f4772130!important;color:white!important}
+.fs-btn-green{background:linear-gradient(135deg,#138b5b,#18a96e)!important;color:white!important}
+.fs-btn-outline{background:#fff!important;color:#173657!important;border-color:#d3deeb!important}
+.fs-hero{background:radial-gradient(ellipse at 10% 10%,#254e77 0,transparent 38%),radial-gradient(ellipse at 92% 0%,#803d18 0,transparent 35%),linear-gradient(125deg,#061326,#0b2441 58%,#123b63)!important;color:#fff!important;border-bottom:4px solid #f47721!important;padding:52px 0 54px!important}
+.fs-kicker{background:#ffffff14!important;color:#ffbd80!important;border-color:#ffffff35!important;font-weight:800!important}
+.fs-hero h1{font-size:clamp(32px,4.5vw,52px)!important;line-height:1.12!important;color:#fff!important;font-weight:900!important;letter-spacing:-1.4px!important;white-space:normal!important;margin:18px 0!important}
+.fs-hero h1 em{color:#ff9b3d!important;font-weight:900!important}
+.fs-hero p{font-size:16px!important;color:#d9e7f6!important;line-height:1.75!important}
+.fs-hero-note{color:#b8cce2!important}
+.fs-banner{max-height:360px!important;filter:drop-shadow(0 20px 36px #0005)!important}
+.fs-stats{background:linear-gradient(120deg,#fff,#f2f6fc)!important;border-bottom:1px solid #dce5f0!important}
+.fs-stat strong{color:#102d50!important;font-weight:900!important;font-size:20px!important}
+.fs-stat span{color:#5e738b!important}
+.fs-section-alt{background:linear-gradient(135deg,#edf3fb,#f9fbff 62%,#fff4e9)!important}
+.fs-heading small{color:#d96718!important;font-weight:900!important}
+.fs-heading h2{color:#0b2441!important;font-weight:900!important;letter-spacing:-.8px!important}
+.fs-heading p{color:#536982!important}
+.fs-card,.fs-service,.fs-step{background:linear-gradient(145deg,#fff,#fafdff)!important;border:1px solid #dce6f1!important;border-radius:18px!important;box-shadow:0 10px 28px #07182e0c!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.fs-card:hover,.fs-service:hover{transform:translateY(-4px)!important;border-color:#f7bd91!important;box-shadow:0 17px 34px #07182e18!important}
+.fs-card .fs-icon{background:linear-gradient(135deg,#fff0e2,#fff8f2)!important;border:1px solid #ffdfc2!important;color:#e96717!important}
+.fs-card h3,.fs-service h3,.fs-step h3{color:#102d50!important;font-weight:850!important}
+.fs-card p,.fs-service p,.fs-step p{color:#5e738b!important}
+.fs-card a,.fs-service a{color:#bd5b12!important;font-weight:850!important}
+.fs-step b{color:#f47721!important;font-weight:900!important}
+.fs-cta{background:radial-gradient(circle at 90% 0%,#28547e,transparent 35%),linear-gradient(135deg,#07182e,#123b63)!important;border:1px solid #284f78!important;box-shadow:0 18px 40px #07182e24!important;color:#fff!important}
+.fs-cta h2{color:#fff!important;font-weight:900!important}
+.fs-cta p{color:#dbe7f5!important}
+.fs-footer{background:radial-gradient(ellipse at 92% 0%,#17416b,transparent 35%),linear-gradient(135deg,#061326,#0b2441)!important;color:#c6d5e8!important;border-top:4px solid #f47721!important}
+.fs-footer h4{color:#fff!important;font-weight:850!important}
+.fs-footer a{color:#d1deee!important}
+.fs-footer a:hover{color:#ffad55!important}
+.fs-footer-logo{width:230px!important;max-height:90px!important;object-fit:contain!important}
+.fs-footline{border-color:#ffffff25!important;color:#afc1d7!important}
+@media(max-width:700px){
+ .fs-logo{width:165px!important;max-width:48vw!important}
+ .fs-hero{padding:34px 0!important}
+ .fs-hero h1{font-size:clamp(29px,8vw,40px)!important}
+ .fs-banner{max-height:245px!important}
+ .fs-hero-actions .fs-btn{width:100%!important}
+}
+</style>
+
 </head>
 <body>
 <div class="fs-top"><div class="fs-wrap"><span>India's Foundry Network. Connected to the World.</span><span><a href="mailto:enquiry@foundrysphere.com">enquiry@foundrysphere.com</a> &nbsp; · &nbsp; <a href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">WhatsApp +91 98225 39394</a></span></div></div>
-<header class="fs-header"><div class="fs-wrap fs-nav"><a href="index.html" aria-label="FoundrySphere home"><img class="fs-logo" src="assets/foundrysphere-header-logo.jpg" alt="FoundrySphere"></a><nav class="fs-links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#directory">Directory</a><a href="#leads-services">Leads & Services</a><a href="#how">How It Works</a><a href="#contact">Contact</a></nav><div id="fs-member-auth" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="fs-btn fs-btn-orange" href="https://foundrysphere-backend.onrender.com/website-member-login.html">Member Login</a><a class="fs-btn fs-btn-green" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">Say “Hi” on WhatsApp ↗</a></div></div></header>
+<header class="fs-header"><div class="fs-wrap fs-nav"><a href="index.html" aria-label="FoundrySphere home"><img class="fs-logo" src="assets/foundrysphere-final-logo.png" alt="FoundrySphere"></a><nav class="fs-links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#directory">Directory</a><a href="#leads-services">Leads & Services</a><a href="#how">How It Works</a><a href="#contact">Contact</a></nav><div id="fs-member-auth" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="fs-btn fs-btn-orange" href="https://foundrysphere-backend.onrender.com/website-member-login.html">Member Login</a><a class="fs-btn fs-btn-green" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">Say “Hi” on WhatsApp ↗</a></div></div></header>
 <main>
 <section class="fs-hero"><div class="fs-wrap fs-hero-grid"><div class="fs-hero-head"><span class="fs-kicker">WhatsApp-first · Web access for platform workflows</span><h1>India’s Foundry Network <em>— Connected to the World</em></h1></div><div><p>Discover foundry businesses, industrial requirements, verified member services and buyer–supplier connections. Explore on the website or continue with our guided WhatsApp experience.</p><div class="fs-hero-actions"><a class="fs-btn fs-btn-orange" id="fs-visitor-join" href="https://foundrysphere-backend.onrender.com/join-membership-type.html">Join Free ↗</a><a class="fs-btn fs-btn-outline" id="fs-visitor-login" href="https://foundrysphere-backend.onrender.com/website-member-login.html">Member Login ↗</a><a class="fs-btn fs-btn-outline" href="https://foundrysphere-backend.onrender.com/search-directory.html">Explore Directory ↗</a><a class="fs-btn fs-btn-outline" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">WhatsApp ↗</a></div><p class="fs-hero-note">Visitor and Verified Member access · Requirements reviewed by FoundrySphere</p></div><div><img class="fs-banner" src="assets/foundrysphere-final-banner.png" alt="FoundrySphere official industrial network banner"></div></div></section>
 <section class="fs-stats"><div class="fs-wrap fs-stats-grid"><div class="fs-stat"><strong>13 Categories</strong><span>Industrial directory coverage</span></div><div class="fs-stat"><strong>Visitor → Member</strong><span>Guided registration and verification</span></div><div class="fs-stat"><strong>India & Global</strong><span>Business lead discovery</span></div><div class="fs-stat"><strong>WhatsApp + Web</strong><span>Connected access paths</span></div></div></section>
@@ -102,7 +155,7 @@
 </div></div></section>
 <section class="fs-section" id="contact"><div class="fs-wrap"><div class="fs-cta"><div><h2>Ready to connect with FoundrySphere?</h2><p>Choose either channel: register and login directly on the website, or open WhatsApp and send “Hi” to +91 98225 39394. WhatsApp chat is optional for website services; verification OTP delivery currently uses WhatsApp.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="fs-btn fs-btn-orange" href="https://foundrysphere-backend.onrender.com/join-membership-type.html">Join Free on Website ↗</a><a class="fs-btn fs-btn-outline" href="https://foundrysphere-backend.onrender.com/website-member-login.html">Member Login ↗</a><a class="fs-btn fs-btn-green" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">WhatsApp ↗</a></div></div></div></section>
 </main>
-<footer class="fs-footer"><div class="fs-wrap"><div class="fs-footer-grid"><div><img class="fs-footer-logo" src="assets/foundrysphere-header-logo.jpg" alt="FoundrySphere"><p>India's Foundry Network. Connected to the World.<br>Connect · Source · Grow</p></div><div><h4>Platform</h4><a href="#platform">Join Free</a><a href="#directory">Search Directory</a><a href="#platform">Post Requirements</a><a href="#platform">Leads & Notifications</a><a href="https://foundrysphere-backend.onrender.com/help-centre.html">Help Centre</a></div><div><h4>Leads & Services</h4><a href="#leads-services">Buyer & Supplier Leads</a><a href="#leads-services">Verified Customer Database</a><a href="#leads-services">Hot Buying Requirements</a><a href="#leads-services">Matching & Market Reports</a><a href="#leads-services">Supplier Promotion</a><a href="terms.html">Terms & Conditions</a><a href="privacy.html">Privacy Policy</a></div></div><div class="fs-footline"><span>© 2026 FoundrySphere. All rights reserved.</span><span><a style="display:inline" href="mailto:enquiry@foundrysphere.com">enquiry@foundrysphere.com</a> · <a style="display:inline" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">WhatsApp +91 98225 39394</a></span></div></div></footer>
+<footer class="fs-footer"><div class="fs-wrap"><div class="fs-footer-grid"><div><img class="fs-footer-logo" src="assets/foundrysphere-final-logo.png" alt="FoundrySphere"><p>India's Foundry Network. Connected to the World.<br>Connect · Source · Grow</p></div><div><h4>Platform</h4><a href="#platform">Join Free</a><a href="#directory">Search Directory</a><a href="#platform">Post Requirements</a><a href="#platform">Leads & Notifications</a><a href="https://foundrysphere-backend.onrender.com/help-centre.html">Help Centre</a></div><div><h4>Leads & Services</h4><a href="#leads-services">Buyer & Supplier Leads</a><a href="#leads-services">Verified Customer Database</a><a href="#leads-services">Hot Buying Requirements</a><a href="#leads-services">Matching & Market Reports</a><a href="#leads-services">Supplier Promotion</a><a href="terms.html">Terms & Conditions</a><a href="privacy.html">Privacy Policy</a></div></div><div class="fs-footline"><span>© 2026 FoundrySphere. All rights reserved.</span><span><a style="display:inline" href="mailto:enquiry@foundrysphere.com">enquiry@foundrysphere.com</a> · <a style="display:inline" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">WhatsApp +91 98225 39394</a></span></div></div></footer>
 <script src="script.js"></script>
 <script src="member-auth.js?v=3"></script>
 </body></html>
