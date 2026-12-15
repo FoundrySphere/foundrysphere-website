@@ -834,3 +834,21 @@ body{background:radial-gradient(ellipse at 0% 12%,rgba(226,238,255,.75),transpar
  .hero-copy h1{font-size:clamp(31px,8vw,43px)!important}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none!important}}
+
+
+/* Font-only refinement requested: soften overly heavy text site-wide.
+   Preserve all layout, colors, spacing, component geometry, and interactions. */
+html,body{
+  -webkit-font-smoothing: antialiased!important;
+  -moz-osx-font-smoothing: grayscale!important;
+  text-rendering: optimizeLegibility!important;
+}
+body, body *{
+  font-weight: 400!important;
+}
+body :is(h1,h2,h3,h4,h5,h6,.card h1,.card h2,.card h3,.section-head h1,.section-head h2,.hero-copy h1,.page-hero h1){
+  font-weight: 600!important;
+}
+body :is(strong,b,th,label,.navlinks,.navlinks a,.button,.button-primary,.button-dark,.button-light,button,[role="button"]){
+  font-weight: 500!important;
+}
