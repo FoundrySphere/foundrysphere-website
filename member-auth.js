@@ -6,7 +6,7 @@ const platformHeading=document.querySelector("#platform .fs-heading h2"),platfor
 const serviceGrid=document.querySelector("#leads-services .fs-services");
 const serviceHeading=document.querySelector("#leads-services .fs-heading h2"),serviceIntro=document.querySelector("#leads-services .fs-heading p");
 const guestCards=[
-["🆓","Join FoundrySphere Free","Register your company or individual profile and begin verification.",API+APP+"/join-membership-type.html","Join Free ↗"],
+["🆓","Join FoundrySphere Free","Register your company or individual profile and begin verification.",APP+"/join-membership-type.html","Join Free ↗"],
 ["🔎","Quick Search","Search foundries, casting buyers, suppliers, products and industrial services.",APP+"/search-directory.html","Quick Search ↗"],
 ["📝","Quick Post Your Requirement","Submit a buying, selling or business requirement through the visitor flow.",APP+"/guest-requirement-posting.html","Post Your Requirement ↗"],
 ["📣","Latest Leads & Opportunity","Explore latest business leads, opportunities, events and used machinery.",APP+"/latest-leads-opportunities-visitor.html","Explore Latest Leads ↗"],
@@ -14,12 +14,12 @@ const guestCards=[
 ];
 const memberCards=[
 ["📝","Post Req. & Manage","Post and manage buying, selling, business and machinery requirements.",APP+"/my-posts-updates.html","Post Req. & Manage ↗"],
-["📊","All Leads & My Leads","Explore available leads and manage your own lead activity.",APP+"/buyer-leads.html","All Leads & My Leads ↗"],
+["📊","All Leads & My Leads","Explore available leads and manage your own lead activity.",APP+"/my-posts-updates.html","All Leads & My Leads ↗"],
 ["🏭","Supplier Leads","Discover verified suppliers for your sourcing needs.",APP+"/service-details.html?service=supplier-leads","Supplier Leads ↗"],
 ["📚","Customer Database","Explore India and global customer database services.",APP+"/service-details.html?service=verified-customer-database","Customer Database ↗"],
 ["🤝","Buyer-Supplier Match","Submit and manage targeted buyer-supplier matching requests.",APP+"/buyer-supplier-matching.html","Buyer-Supplier Match ↗"],
-["🌐","Import-Export Reports","Request import-export market intelligence and trade reports.",API+APP+"/import-export-market-report.html","Import-Export Reports ↗"],
-["⭐","Supplier Promotion","Request verified supplier promotion to relevant buyers.",API+APP+"/verified-supplier-promotion.html","Supplier Promotion ↗"],
+["🌐","Import-Export Reports","Request import-export market intelligence and trade reports.",APP+"/import-export-market-report.html","Import-Export Reports ↗"],
+["⭐","Supplier Promotion","Request verified supplier promotion to relevant buyers.",APP+"/verified-supplier-promotion.html","Supplier Promotion ↗"],
 ["👤","Profile & Settings","Manage your company or individual profile and account details.","#fs-profile-management","Profile & Settings ↗"],
 ["🛟","Help & Support","Get member assistance, FAQs and support.",APP+"/help-centre.html","Help & Support ↗"]
 ];
