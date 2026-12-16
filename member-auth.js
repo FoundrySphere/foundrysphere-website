@@ -7,9 +7,9 @@ const serviceGrid=document.querySelector("#leads-services .fs-services");
 const serviceHeading=document.querySelector("#leads-services .fs-heading h2"),serviceIntro=document.querySelector("#leads-services .fs-heading p");
 const guestCards=[
 ["🆓","Join FoundrySphere Free","Register your company or individual profile and begin verification.",APP+"/join-membership-type.html","Join Free ↗"],
-["🔎","Quick Search","Search foundries, casting buyers, suppliers, products and industrial services.",APP+"/search-directory.html","Quick Search ↗"],
-["📝","Quick Post Your Requirement","Submit a buying, selling or business requirement through the visitor flow.",APP+"/guest-requirement-posting.html","Post Your Requirement ↗"],
-["📣","Latest Leads & Opportunity","Explore latest business leads, opportunities, events and used machinery.",APP+"/latest-leads-opportunities-visitor.html","Explore Latest Leads ↗"],
+["🔎","Search Foundry Suppliers","Search foundries, casting buyers, suppliers, products and industrial services.",APP+"/search-directory.html","Quick Search ↗"],
+["📝","Post Your Requirements","Submit a buying, selling or business requirement through the visitor flow.",APP+"/guest-requirement-posting.html","Post Your Requirement ↗"],
+["📣","Leads & Opportunities","Explore latest business leads, opportunities, events and used machinery.",APP+"/latest-leads-opportunities-visitor.html","Explore Latest Leads ↗"],
 ["💬","Help & Support","Find answers and contact FoundrySphere support.",APP+"/help-centre.html","Help & Support ↗"]
 ];
 const memberCards=[
