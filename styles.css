@@ -882,3 +882,12 @@ body .brandname{font-weight:700!important}
 body .eyebrow,.brandtag{font-weight:600!important}
 body .hero-copy p,body .section-intro{font-size:16px!important}
 body .tile-title{font-size:16px!important}
+
+/* Homepage main heading refinement: typography only. */
+body .hero-copy h1{
+  font-family:"Open Sans",Arial,sans-serif!important;
+  font-size:clamp(30px,3.5vw,42px)!important;
+  font-weight:600!important;
+  letter-spacing:-.25px!important;
+  line-height:1.18!important;
+}
