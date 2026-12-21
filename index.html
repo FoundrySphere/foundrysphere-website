@@ -1,124 +1,161 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07182e">
-<title>FoundrySphere | Foundry Buyer–Supplier Sourcing & Business Network</title>
-<meta name="description" content="A dedicated business network for foundries and associated industries. Submit buying requirements, find suppliers, discover buyers and request manual buyer–supplier matching across India and international markets.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<title>FoundrySphere | Foundry Buyers, Suppliers & Industrial Leads</title>
+<meta name="description" content="Find foundry manufacturers, casting buyers, foundry chemical and machinery suppliers, and industrial leads in India and worldwide.">
 <link rel="canonical" href="https://www.foundrysphere.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FoundrySphere">
-<meta property="og:title" content="FoundrySphere | Foundry Buyer–Supplier Network">
-<meta property="og:description" content="Connect buyers and sellers across foundry and associated industries through assisted sourcing and business matching.">
+<meta property="og:title" content="FoundrySphere | Foundry Buyers, Suppliers & Industrial Leads">
+<meta property="og:description" content="Find foundry manufacturers, casting buyers, foundry chemical and machinery suppliers, and industrial leads in India and worldwide.">
 <meta property="og:url" content="https://www.foundrysphere.com/">
 <meta property="og:image" content="https://www.foundrysphere.com/assets/foundrysphere-final-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FoundrySphere | Foundry Buyers, Suppliers & Industrial Leads">
+<meta name="twitter:description" content="Find foundry manufacturers, casting buyers, foundry chemical and machinery suppliers, and industrial leads in India and worldwide.">
+<meta name="twitter:image" content="https://www.foundrysphere.com/assets/foundrysphere-final-logo.png">
+
 <link rel="stylesheet" href="styles.css">
 <style>
-:root{--fs-navy:#07182e;--fs-blue:#123b63;--fs-orange:#f47721;--fs-green:#138b5b;--fs-muted:#62738a;--fs-line:#dfe7f0}
-body{background:#fff;color:#1c2b40}
-.fs-wrap{width:min(1160px,92%);margin:auto}
-.fs-top{background:#061326;color:#dce8f5;padding:8px 0;font-size:12px}
-.fs-top .fs-wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.fs-top a{color:#fff}
-.fs-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--fs-line);box-shadow:0 5px 20px #07182e0b}
-.fs-nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.fs-logo{width:205px;max-height:68px;object-fit:contain}
-.fs-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.fs-links a{font-size:13px;font-weight:750;color:#183653;text-decoration:none}
-.fs-links a:hover{color:var(--fs-orange)}
-.fs-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:800;transition:.2s}
-.fs-btn:hover{transform:translateY(-2px)}
-.fs-orange{background:var(--fs-orange);color:#fff}
-.fs-green{background:var(--fs-green);color:#fff}
-.fs-outline{border:1px solid #cbd7e5;color:#173653;background:#fff}
-.fs-hero{background:radial-gradient(circle at 80% 15%,#214d76 0,transparent 34%),linear-gradient(120deg,#061326,#0d2b4b 58%,#123b63);color:#fff;padding:66px 0}
-.fs-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px}
-.fs-kicker{display:inline-block;color:#ffc28b;background:#ffffff12;border:1px solid #ffffff2c;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.fs-hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-1.5px;color:#fff;margin:20px 0}
-.fs-hero h1 em{font-style:normal;color:#ff9b3d}
-.fs-hero p{color:#d5e2f1;font-size:17px;line-height:1.75;max-width:650px}
-.fs-actions{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 14px}
-.fs-note{font-size:12px!important;color:#b8cce0!important}
-.fs-hero-img{width:100%;max-height:390px;object-fit:contain;filter:drop-shadow(0 20px 30px #0005)}
-.fs-section{padding:66px 0}
-.fs-alt{background:#f4f7fb}
-.fs-heading{text-align:center;max-width:760px;margin:0 auto 32px}
-.fs-heading small{color:#d96b1c;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.fs-heading h2{color:var(--fs-navy);font-size:clamp(27px,3.5vw,39px);line-height:1.16;margin:10px 0}
-.fs-heading p{color:var(--fs-muted);line-height:1.7}
-.fs-choice{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.fs-choice-card{padding:30px;border:1px solid var(--fs-line);border-radius:18px;background:#fff;box-shadow:0 12px 32px #07182e0b}
-.fs-choice-card h3{font-size:24px;color:var(--fs-navy);margin:8px 0}
-.fs-choice-card p{color:var(--fs-muted);line-height:1.65}
-.fs-choice-card .fs-btn{margin-top:10px}
-.fs-icon{font-size:28px}
-.fs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.fs-card{background:#fff;border:1px solid var(--fs-line);border-radius:16px;padding:22px}
-.fs-card .fs-icon{display:grid;place-items:center;width:44px;height:44px;background:#fff1e6;border-radius:12px;margin-bottom:14px}
-.fs-card h3{font-size:17px;color:#102d50;margin:0 0 8px}
-.fs-card p{font-size:14px;line-height:1.65;color:var(--fs-muted);margin:0}
-.fs-categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.fs-category{padding:15px;border:1px solid var(--fs-line);border-radius:12px;background:#fff;color:#213b58;font-size:14px;font-weight:700}
-.fs-category span{color:var(--fs-orange);margin-right:8px}
-.fs-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.fs-step{background:#fff;border:1px solid var(--fs-line);border-radius:14px;padding:18px}
-.fs-step b{color:var(--fs-orange);font-size:12px;letter-spacing:.08em}
-.fs-step h3{font-size:16px;color:#102d50;margin:10px 0 7px}
-.fs-step p{font-size:13px;color:var(--fs-muted);line-height:1.55;margin:0}
-.fs-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px;border-radius:20px;background:linear-gradient(120deg,#07182e,#123b63);color:#fff}
-.fs-cta h2{color:#fff;margin:0 0 8px}
-.fs-cta p{color:#d5e2f1;margin:0;line-height:1.6}
-.fs-footer{background:#061326;color:#c6d5e8;padding:42px 0 20px;border-top:4px solid var(--fs-orange)}
-.fs-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}
-.fs-footer-logo{width:205px;max-height:80px;object-fit:contain}
-.fs-footer h4{color:#fff;margin:0 0 12px}
-.fs-footer a{display:block;color:#c6d5e8;text-decoration:none;margin:9px 0;font-size:13px}
-.fs-footer p{font-size:13px;line-height:1.7;color:#b8c8da}
-.fs-bottom{border-top:1px solid #ffffff24;margin-top:25px;padding-top:17px;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:900px){.fs-hero-grid{grid-template-columns:1fr;gap:20px}.fs-hero-img{max-height:280px}.fs-grid{grid-template-columns:repeat(2,1fr)}.fs-steps{grid-template-columns:repeat(3,1fr)}.fs-links{gap:12px}}
-@media(max-width:650px){.fs-nav{padding:12px 0;flex-wrap:wrap}.fs-logo{width:165px}.fs-links{order:3;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fs-links a{font-size:12px}.fs-nav>.fs-btn{margin-left:auto}.fs-hero{padding:42px 0}.fs-hero h1{font-size:36px}.fs-hero p{font-size:15px}.fs-actions .fs-btn{width:100%}.fs-section{padding:46px 0}.fs-choice,.fs-grid,.fs-categories,.fs-steps,.fs-footer-grid{grid-template-columns:1fr}.fs-cta{padding:25px;align-items:flex-start;flex-direction:column}.fs-cta .fs-btn{width:100%}}
+:root{--fs-navy:#0a1830;--fs-blue:#16355d;--fs-orange:#f28a24;--fs-green:#1fae69;--fs-muted:#5d6a7c}
+.fs-wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+.fs-top{background:#071326;color:#dbe5f2;font-size:13px;padding:9px 0}.fs-top .fs-wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.fs-top a{color:#fff;text-decoration:none}
+.fs-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5eaf1}.fs-nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.fs-logo{width:220px;max-width:42vw;height:auto;object-fit:contain}.fs-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.fs-links a{color:#152944;text-decoration:none;font-weight:700;font-size:14px}.fs-links a:hover{color:var(--fs-orange)}.fs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:800;border:1px solid transparent;transition:.2s}.fs-btn-orange{background:var(--fs-orange);color:#fff}.fs-btn-green{background:var(--fs-green);color:#fff}.fs-btn-outline{border-color:#c9d4e2;color:#fff;background:transparent}.fs-btn:hover{transform:translateY(-1px);filter:brightness(.97)}
+.fs-hero{background:linear-gradient(125deg,#08172e 0%,#153a65 65%,#1e4c76 100%);color:white;padding:68px 0 60px;overflow:hidden;position:relative}.fs-hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:44px}.fs-kicker{display:inline-flex;letter-spacing:.11em;text-transform:uppercase;font-size:12px;font-weight:800;color:#ffbd75;background:#ffffff12;border:1px solid #ffffff25;border-radius:999px;padding:8px 12px}.fs-hero h1{font-size:clamp(36px,5vw,62px);line-height:1.04;letter-spacing:-.035em;margin:20px 0}.fs-hero h1 em{font-style:normal;color:#ff9c39}.fs-hero p{font-size:18px;line-height:1.7;color:#d5e2f1;max-width:650px}.fs-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 20px}.fs-hero-note{font-size:13px!important;color:#aebfd4!important}.fs-banner{width:100%;max-height:410px;object-fit:contain;filter:drop-shadow(0 20px 35px #0005)}
+.fs-stats{background:#fff;border-bottom:1px solid #e9edf3}.fs-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0;gap:16px}.fs-stat{padding:8px 16px;border-right:1px solid #e7ebf2}.fs-stat:last-child{border:0}.fs-stat strong{display:block;font-size:24px;color:var(--fs-navy)}.fs-stat span{font-size:13px;color:var(--fs-muted)}
+.fs-section{padding:68px 0}.fs-section-alt{background:#f4f7fb}.fs-heading{text-align:center;max-width:760px;margin:0 auto 34px}.fs-heading small{color:#d97717;text-transform:uppercase;letter-spacing:.12em;font-weight:900}.fs-heading h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;color:var(--fs-navy);margin:12px 0}.fs-heading p{color:var(--fs-muted);font-size:16px;line-height:1.65}
+.fs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.fs-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:24px;box-shadow:0 8px 25px #142b4808;display:flex;flex-direction:column;min-height:190px}.fs-card:hover{border-color:#f5b46b;box-shadow:0 12px 28px #142b4812}.fs-card .fs-icon{width:46px;height:46px;display:grid;place-items:center;background:#fff2e4;border-radius:13px;font-size:24px;margin-bottom:16px}.fs-card h3{color:var(--fs-navy);font-size:19px;margin:0 0 9px}.fs-card p{color:var(--fs-muted);font-size:14px;line-height:1.6;margin:0 0 18px}.fs-card a{margin-top:auto;color:#b95f0b;font-weight:800;text-decoration:none;font-size:14px}
+.fs-workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.fs-step{padding:22px 18px;background:white;border:1px solid #e0e7f0;border-radius:16px}.fs-step b{display:block;color:#d97717;font-size:12px;letter-spacing:.08em;margin-bottom:12px}.fs-step h3{font-size:16px;color:var(--fs-navy);margin:0 0 8px}.fs-step p{font-size:13px;line-height:1.55;color:var(--fs-muted);margin:0}
+.fs-services{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.fs-service{display:flex;gap:16px;background:#fff;padding:20px;border:1px solid #e1e8f0;border-radius:16px}.fs-service .fs-icon{font-size:23px;flex:none}.fs-service h3{font-size:16px;color:var(--fs-navy);margin:0 0 6px}.fs-service p{font-size:13px;line-height:1.55;color:var(--fs-muted);margin:0 0 10px}.fs-service a{color:#b95f0b;font-size:13px;font-weight:800;text-decoration:none}
+.fs-cta{background:linear-gradient(120deg,#0a1830,#17416b);color:#fff;border-radius:24px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px}.fs-cta h2{font-size:30px;margin:0 0 10px}.fs-cta p{color:#d3e0ef;line-height:1.6;margin:0}
+.fs-footer{background:#071326;color:#c7d4e5;padding:40px 0 20px}.fs-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}.fs-footer h4{color:#fff;margin:0 0 14px}.fs-footer a{color:#c7d4e5;text-decoration:none;display:block;margin:9px 0;font-size:14px}.fs-footer-logo{width:210px;max-width:100%;margin-bottom:10px}.fs-footline{border-top:1px solid #ffffff20;margin-top:26px;padding-top:18px;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.fs-hero-grid{grid-template-columns:1fr;gap:22px}.fs-banner{max-height:310px}.fs-links{gap:10px}.fs-links a{font-size:12px}.fs-workflow{grid-template-columns:repeat(2,1fr)}.fs-grid{grid-template-columns:repeat(2,1fr)}.fs-stats-grid{grid-template-columns:repeat(2,1fr)}.fs-stat:nth-child(2){border-right:0}.fs-services{grid-template-columns:1fr}}
+@media(max-width:600px){.fs-nav{padding:12px 0;align-items:flex-start;flex-direction:column}.fs-logo{width:185px;max-width:70vw}.fs-links{display:grid;grid-template-columns:repeat(3,auto);gap:10px 14px}.fs-links a{font-size:12px}.fs-nav>.fs-btn{width:100%}.fs-hero{padding:42px 0}.fs-hero p{font-size:15px}.fs-hero-actions .fs-btn{width:100%}.fs-section{padding:48px 0}.fs-grid{grid-template-columns:1fr}.fs-workflow{grid-template-columns:1fr}.fs-stats-grid{gap:6px}.fs-stat{padding:8px}.fs-stat strong{font-size:20px}.fs-cta{padding:26px;flex-direction:column;align-items:flex-start}.fs-cta .fs-btn{width:100%}.fs-footer-grid{grid-template-columns:1fr}}
 </style>
+<style>
+:root{--fs-navy:#31564b;--fs-blue:#426a62;--fs-orange:#e98b35;--fs-green:#21866b;--fs-muted:#788984}
+.fs-top{background:#f3f8f6;color:#70817b;font-size:11px;padding:7px 0;border-bottom:1px solid #e6efeb}.fs-top a{color:#426a62}
+.fs-header{background:rgba(255,255,255,.98);border-bottom:1px solid #edf1ef;box-shadow:0 3px 12px #234b3b05}.fs-nav{min-height:68px;gap:14px}.fs-logo{width:185px;max-width:25vw}.fs-links{gap:18px;flex-wrap:nowrap}.fs-links a{color:#536b64;font-weight:500;font-size:12px;white-space:nowrap}
+.fs-btn{padding:9px 13px;border-radius:8px;font-size:12px;font-weight:600;gap:6px}.fs-btn-orange{background:#e98b35}.fs-btn-green{background:#21866b}.fs-btn-outline{border-color:#cddbd5;color:#45645b;background:#fff}
+.fs-hero{background:linear-gradient(120deg,#f5faf8,#edf6f2 58%,#f8fbf8);color:#294b42;padding:34px 0 36px;border-bottom:1px solid #e7f0eb}.fs-hero-grid{grid-template-columns:.9fr 1.1fr;gap:26px}.fs-hero-head{grid-column:1/-1;text-align:center;margin:0 0 4px}.fs-kicker{font-size:10px;font-weight:600;color:#b8752d;background:#fff;border:1px solid #f0e4d4;padding:6px 10px;letter-spacing:.08em}.fs-hero h1{font-size:clamp(25px,2.8vw,34px);line-height:1.2;letter-spacing:-.025em;margin:12px 0;color:#284b42;font-weight:600;white-space:nowrap}.fs-hero h1 em{color:#d9812e;font-weight:600}.fs-hero p{font-size:14px;line-height:1.65;color:#6a7b76;font-weight:400;margin:8px 0}.fs-hero-actions{gap:8px;margin:16px 0 12px}.fs-hero-note{font-size:11px!important;color:#82918c!important}.fs-banner{max-height:300px;filter:drop-shadow(0 9px 16px #385e4d13)}
+.fs-stats-grid{padding:16px 0;gap:12px}.fs-stat{padding:7px 14px}.fs-stat strong{font-size:17px;color:#3b5d53;font-weight:600}.fs-stat span{font-size:11px;color:#81908b}
+.fs-section{padding:48px 0}.fs-section-alt{background:#f7faf9}.fs-heading{margin-bottom:26px}.fs-heading small{font-size:10px;font-weight:600;color:#c17b32}.fs-heading h2{font-size:clamp(22px,2.6vw,30px);font-weight:600;color:#31564b;margin:9px 0}.fs-heading p{font-size:13px;color:#788984;font-weight:400}
+.fs-grid{gap:14px}.fs-card{border:1px solid #e8efeb;border-radius:13px;padding:19px;min-height:160px;box-shadow:0 4px 14px #264a3906}.fs-card .fs-icon{width:38px;height:38px;font-size:19px;margin-bottom:12px;border-radius:10px}.fs-card h3{font-size:15px;color:#31564b;font-weight:600;margin-bottom:7px}.fs-card p{font-size:12px;color:#788984;font-weight:400;line-height:1.6}.fs-card a{font-size:12px;font-weight:600;color:#b8752d}
+.fs-workflow{gap:12px}.fs-step{padding:17px 14px;border-radius:12px}.fs-step b{font-size:10px;font-weight:600}.fs-step h3{font-size:13px;font-weight:600;color:#31564b}.fs-step p{font-size:11px;color:#788984}
+.fs-services{gap:12px}.fs-service{padding:17px;border-radius:12px;border-color:#e8efeb;gap:13px}.fs-service h3{font-size:14px;font-weight:600;color:#31564b}.fs-service p{font-size:12px;color:#788984}.fs-service a{font-size:11px;font-weight:600;color:#b8752d}
+.fs-cta{background:linear-gradient(120deg,#edf6f2,#f8fbf9);border:1px solid #e4eee8;color:#31564b;border-radius:18px;padding:27px}.fs-cta h2{font-size:23px;font-weight:600}.fs-cta p{font-size:12px;color:#788984}
+.fs-footer{background:#f3f8f6;color:#70817b;border-top:1px solid #e6efeb;padding:32px 0 18px}.fs-footer h4{font-size:13px;font-weight:600;color:#42645a}.fs-footer a{font-size:11px;color:#71817b}.fs-footer-logo{width:180px}.fs-footline{font-size:10px;border-color:#e1ebe6}
+@media(max-width:1000px){.fs-hero h1{white-space:normal}.fs-nav{gap:10px}.fs-logo{width:155px}.fs-links{gap:12px}.fs-links a{font-size:11px}.fs-nav #fs-member-auth .fs-btn{padding:8px 10px}.fs-hero-grid{grid-template-columns:1fr 1fr}.fs-banner{max-height:260px}.fs-workflow{grid-template-columns:repeat(3,1fr)}.fs-grid{grid-template-columns:repeat(2,1fr)}.fs-stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.fs-nav{padding:10px 0;align-items:center;flex-direction:row;flex-wrap:wrap}.fs-logo{width:150px;max-width:42vw}.fs-links{display:grid;grid-template-columns:repeat(3,auto);gap:8px 12px;order:3;width:100%}.fs-links a{font-size:11px}.fs-nav #fs-member-auth{margin-left:auto!important;gap:6px!important}.fs-nav #fs-member-auth .fs-btn{font-size:10px;padding:7px 9px}.fs-hero{padding:28px 0}.fs-hero-grid{grid-template-columns:1fr;gap:16px}.fs-hero-head{grid-column:1}.fs-hero h1{font-size:25px;white-space:normal}.fs-hero p{font-size:13px}.fs-banner{max-height:220px}.fs-hero-actions .fs-btn{width:auto}.fs-section{padding:38px 0}.fs-grid{grid-template-columns:1fr}.fs-workflow{grid-template-columns:1fr 1fr}.fs-stats-grid{gap:5px}.fs-stat{padding:7px}.fs-stat strong{font-size:15px}.fs-stat span{font-size:10px}.fs-cta{padding:22px;flex-direction:column;align-items:flex-start}.fs-footer-grid{grid-template-columns:1fr}.fs-services{grid-template-columns:1fr}}
+@media(max-width:420px){.fs-nav #fs-member-auth .fs-btn-green{display:none}.fs-hero h1{font-size:23px}.fs-hero-actions .fs-btn{padding:8px 10px;font-size:11px}.fs-workflow{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":"Organization","@id":"https://www.foundrysphere.com/#organization","name":"FoundrySphere","url":"https://www.foundrysphere.com/","logo":"https://www.foundrysphere.com/assets/foundrysphere-final-logo.png","email":"enquiry@foundrysphere.com","description":"A WhatsApp-first network connecting foundry buyers, manufacturers, suppliers and industrial businesses."},
+  {"@type":"WebSite","@id":"https://www.foundrysphere.com/#website","url":"https://www.foundrysphere.com/","name":"FoundrySphere","publisher":{"@id":"https://www.foundrysphere.com/#organization"},"inLanguage":"en"}
+ ]
+}
+</script>
+
+<style>
+/* Homepage brand refresh: official logo, vivid industrial palette and polished surfaces. */
+:root{--fs-navy:#07182e;--fs-blue:#123b63;--fs-orange:#f47721;--fs-green:#138b5b;--fs-muted:#60738b}
+.fs-top{background:linear-gradient(100deg,#061326,#123b63)!important;color:#e1ebf7!important;border-bottom:2px solid #f47721!important}
+.fs-top a{color:#fff!important}
+.fs-header{background:rgba(255,255,255,.97)!important;border-bottom:1px solid #dce5f0!important;box-shadow:0 8px 26px #07182e12!important;backdrop-filter:blur(14px)}
+.fs-logo{width:220px!important;max-width:30vw!important;max-height:70px!important;object-fit:contain!important}
+.fs-links a{color:#173657!important;font-weight:750!important;font-size:13px!important}
+.fs-links a:hover{color:#f47721!important}
+.fs-btn{border-radius:12px!important;font-weight:800!important;padding:11px 15px!important;box-shadow:0 5px 15px #07182e0c}
+.fs-btn-orange{background:linear-gradient(135deg,#f47721,#ff9d3d)!important;box-shadow:0 9px 22px #f4772130!important;color:white!important}
+.fs-btn-green{background:linear-gradient(135deg,#138b5b,#18a96e)!important;color:white!important}
+.fs-btn-outline{background:#fff!important;color:#173657!important;border-color:#d3deeb!important}
+.fs-hero{background:radial-gradient(ellipse at 10% 10%,#254e77 0,transparent 38%),radial-gradient(ellipse at 92% 0%,#803d18 0,transparent 35%),linear-gradient(125deg,#061326,#0b2441 58%,#123b63)!important;color:#fff!important;border-bottom:4px solid #f47721!important;padding:52px 0 54px!important}
+.fs-kicker{background:#ffffff14!important;color:#ffbd80!important;border-color:#ffffff35!important;font-weight:800!important}
+.fs-hero h1{font-size:clamp(32px,4.5vw,52px)!important;line-height:1.12!important;color:#fff!important;font-weight:900!important;letter-spacing:-1.4px!important;white-space:normal!important;margin:18px 0!important}
+.fs-hero h1 em{color:#ff9b3d!important;font-weight:900!important}
+.fs-hero p{font-size:16px!important;color:#d9e7f6!important;line-height:1.75!important}
+.fs-hero-note{color:#b8cce2!important}
+.fs-banner{max-height:360px!important;filter:drop-shadow(0 20px 36px #0005)!important}
+.fs-stats{background:linear-gradient(120deg,#fff,#f2f6fc)!important;border-bottom:1px solid #dce5f0!important}
+.fs-stat strong{color:#102d50!important;font-weight:900!important;font-size:20px!important}
+.fs-stat span{color:#5e738b!important}
+.fs-section-alt{background:linear-gradient(135deg,#edf3fb,#f9fbff 62%,#fff4e9)!important}
+.fs-heading small{color:#d96718!important;font-weight:900!important}
+.fs-heading h2{color:#0b2441!important;font-weight:900!important;letter-spacing:-.8px!important}
+.fs-heading p{color:#536982!important}
+.fs-card,.fs-service,.fs-step{background:linear-gradient(145deg,#fff,#fafdff)!important;border:1px solid #dce6f1!important;border-radius:18px!important;box-shadow:0 10px 28px #07182e0c!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.fs-card:hover,.fs-service:hover{transform:translateY(-4px)!important;border-color:#f7bd91!important;box-shadow:0 17px 34px #07182e18!important}
+.fs-card .fs-icon{background:linear-gradient(135deg,#fff0e2,#fff8f2)!important;border:1px solid #ffdfc2!important;color:#e96717!important}
+.fs-card h3,.fs-service h3,.fs-step h3{color:#102d50!important;font-weight:850!important}
+.fs-card p,.fs-service p,.fs-step p{color:#5e738b!important}
+.fs-card a,.fs-service a{color:#bd5b12!important;font-weight:850!important}
+.fs-step b{color:#f47721!important;font-weight:900!important}
+.fs-cta{background:radial-gradient(circle at 90% 0%,#28547e,transparent 35%),linear-gradient(135deg,#07182e,#123b63)!important;border:1px solid #284f78!important;box-shadow:0 18px 40px #07182e24!important;color:#fff!important}
+.fs-cta h2{color:#fff!important;font-weight:900!important}
+.fs-cta p{color:#dbe7f5!important}
+.fs-footer{background:radial-gradient(ellipse at 92% 0%,#17416b,transparent 35%),linear-gradient(135deg,#061326,#0b2441)!important;color:#c6d5e8!important;border-top:4px solid #f47721!important}
+.fs-footer h4{color:#fff!important;font-weight:850!important}
+.fs-footer a{color:#d1deee!important}
+.fs-footer a:hover{color:#ffad55!important}
+.fs-footer-logo{width:230px!important;max-height:90px!important;object-fit:contain!important}
+.fs-footline{border-color:#ffffff25!important;color:#afc1d7!important}
+@media(max-width:700px){
+ .fs-logo{width:165px!important;max-width:48vw!important}
+ .fs-hero{padding:34px 0!important}
+ .fs-hero h1{font-size:clamp(29px,8vw,40px)!important}
+ .fs-banner{max-height:245px!important}
+ .fs-hero-actions .fs-btn{width:100%!important}
+}
+</style>
+
 </head>
 <body>
-<div class="fs-top"><div class="fs-wrap"><span>India's Foundry Network. Connected to the World.</span><span><a href="mailto:enquiry@foundrysphere.com">enquiry@foundrysphere.com</a> · <a href="https://wa.me/919822539394?text=Hello%20FoundrySphere" target="_blank" rel="noopener">WhatsApp +91 98225 39394</a></span></div></div>
-<header class="fs-header"><div class="fs-wrap fs-nav">
-<a href="index.html" aria-label="FoundrySphere home"><img class="fs-logo" src="assets/foundrysphere-final-logo.png" alt="FoundrySphere"></a>
-<nav class="fs-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="buyer.html">For Buyers</a><a href="seller.html">For Sellers</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="how-it-works.html">How It Works</a><a href="contact.html">Contact</a></nav>
-<a class="fs-btn fs-orange" href="https://wa.me/919822539394?text=Hello%20FoundrySphere" target="_blank" rel="noopener">Talk to Our Team</a>
-</div></header>
+<div class="fs-top"><div class="fs-wrap"><span>India's Foundry Network. Connected to the World.</span><span><a href="mailto:enquiry@foundrysphere.com">enquiry@foundrysphere.com</a> &nbsp; · &nbsp; <a href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">WhatsApp +91 98225 39394</a></span></div></div>
+<header class="fs-header"><div class="fs-wrap fs-nav"><a href="index.html" aria-label="FoundrySphere home"><img class="fs-logo" src="assets/foundrysphere-final-logo.png" alt="FoundrySphere"></a><nav class="fs-links" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#directory">Directory</a><a href="#leads-services">Leads & Services</a><a href="#how">How It Works</a><a href="#contact">Contact</a></nav><div id="fs-member-auth" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="fs-btn fs-btn-orange" href="https://foundrysphere-backend.onrender.com/website-member-login.html">Member Login</a><a class="fs-btn fs-btn-green" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">Say “Hi” on WhatsApp ↗</a></div></div></header>
 <main>
-<section class="fs-hero"><div class="fs-wrap fs-hero-grid"><div>
-<span class="fs-kicker">Dedicated to Foundry & Associated Industries</span>
-<h1>Find the Right <em>Buyer, Supplier</em> & Business Connection.</h1>
-<p>FoundrySphere helps foundries, casting buyers, industrial manufacturers and associated businesses discover relevant business partners through requirement-based sourcing, buyer discovery and personal assistance from our team.</p>
-<div class="fs-actions"><a class="fs-btn fs-orange" href="buyer.html">I am a Buyer — Submit Requirement</a><a class="fs-btn fs-outline" href="seller.html">I am a Seller — Find Buyers</a></div>
-<p class="fs-note">India-wide and international business enquiries · Team-assisted service · Foundry-focused network</p>
-</div><div><img class="fs-hero-img" src="assets/foundrysphere-final-banner.png" alt="FoundrySphere foundry and industrial business network"></div></div></section>
-<section class="fs-section"><div class="fs-wrap"><div class="fs-heading"><small>Start here</small><h2>What would you like to achieve?</h2><p>Whether you need a product, want to find a reliable source, or want to reach potential buyers, our team can assist with your business enquiry.</p></div>
-<div class="fs-choice">
-<article class="fs-choice-card"><div class="fs-icon">🛒</div><h3>For Buyers</h3><p>Share your casting, raw material, consumable, machinery or industrial service requirement. We will review your specifications and research suitable suppliers.</p><a class="fs-btn fs-orange" href="buyer.html">Submit a Buyer Requirement</a></article>
-<article class="fs-choice-card"><div class="fs-icon">🏭</div><h3>For Sellers & Suppliers</h3><p>Tell us what you manufacture, supply or service. We help identify relevant buyer prospects and explore suitable business introductions.</p><a class="fs-btn fs-green" href="seller.html">Register Your Business Enquiry</a></article>
+<section class="fs-hero"><div class="fs-wrap fs-hero-grid"><div class="fs-hero-head"><span class="fs-kicker">WhatsApp-first · Web access for platform workflows</span><h1>India’s Foundry Network <em>— Connected to the World</em></h1></div><div><p>Discover foundry businesses, industrial requirements, verified member services and buyer–supplier connections. Explore on the website or continue with our guided WhatsApp experience.</p><div class="fs-hero-actions"><a class="fs-btn fs-btn-orange" id="fs-visitor-join" href="https://foundrysphere-backend.onrender.com/join-membership-type.html">Join Free ↗</a><a class="fs-btn fs-btn-outline" id="fs-visitor-login" href="https://foundrysphere-backend.onrender.com/website-member-login.html">Member Login ↗</a><a class="fs-btn fs-btn-outline" href="https://foundrysphere-backend.onrender.com/search-directory.html">Explore Directory ↗</a><a class="fs-btn fs-btn-outline" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">WhatsApp ↗</a></div><p class="fs-hero-note">Visitor and Verified Member access · Requirements reviewed by FoundrySphere</p></div><div><img class="fs-banner" src="assets/foundrysphere-final-banner.png" alt="FoundrySphere official industrial network banner"></div></div></section>
+<section class="fs-stats"><div class="fs-wrap fs-stats-grid"><div class="fs-stat"><strong>13 Categories</strong><span>Industrial directory coverage</span></div><div class="fs-stat"><strong>Visitor → Member</strong><span>Guided registration and verification</span></div><div class="fs-stat"><strong>India & Global</strong><span>Business lead discovery</span></div><div class="fs-stat"><strong>WhatsApp + Web</strong><span>Connected access paths</span></div></div></section>
+<section class="fs-section" id="platform"><div class="fs-wrap"><div class="fs-heading"><small>Explore FoundrySphere</small><h2>Access the platform services</h2><p>Explore services without login. Register and access member workflows directly through the website with mobile OTP—or choose WhatsApp. Both channels connect to the same FoundrySphere account. Website login OTP is currently delivered through WhatsApp.</p></div><div class="fs-grid">
+<article class="fs-card"><div class="fs-icon">🧾</div><h3>Join Free on Website</h3><p>Register directly through the website, verify your mobile by OTP and submit your profile for approval.</p><a href="https://foundrysphere-backend.onrender.com/join-membership-type.html">Start Website Registration ↗</a></article>
+<article class="fs-card"><div class="fs-icon">🔐</div><h3>Website Member Login</h3><p>Already registered? Login with your mobile number and OTP. WhatsApp is not required to access your website dashboard.</p><a href="https://foundrysphere-backend.onrender.com/website-member-login.html">Login to Member Dashboard ↗</a></article>
+<article class="fs-card"><div class="fs-icon">🔎</div><h3>Search Directory</h3><p>Explore foundries, casting buyers, suppliers and related industrial categories.</p><a href="https://foundrysphere-backend.onrender.com/search-directory.html">Search Directory ↗</a></article>
+<article class="fs-card"><div class="fs-icon">📨</div><h3>Post Requirements</h3><p>Submit buying, selling or business requirements through the guided posting pages.</p><a href="https://foundrysphere-backend.onrender.com/guest-requirement-posting.html">Post a Requirement ↗</a></article>
+<article class="fs-card"><div class="fs-icon">🔔</div><h3>My Leads & Notifications</h3><p>For member lead offers, received leads, purchased leads, status and notifications.</p><a href="https://foundrysphere-backend.onrender.com/notifications-dashboard.html">Open Leads & Notifications ↗</a></article>
+<article class="fs-card"><div class="fs-icon">👤</div><h3>My Profile</h3><p>Manage your company or individual profile through the account-specific flow.</p><a href="https://foundrysphere-backend.onrender.com/profile-update.html">Manage Profile ↗</a></article>
+<article class="fs-card"><div class="fs-icon">💬</div><h3>Contact & Help</h3><p>Get support and answers to common questions about joining and platform services.</p><a href="https://foundrysphere-backend.onrender.com/help-centre.html">Visit Help Centre ↗</a></article>
 </div></div></section>
-<section class="fs-section fs-alt"><div class="fs-wrap"><div class="fs-heading"><small>Our services</small><h2>Practical business support for the foundry ecosystem</h2><p>At present, enquiries are handled by the FoundrySphere team through a manual, assisted process.</p></div>
-<div class="fs-grid">
-<article class="fs-card"><div class="fs-icon">🔎</div><h3>Buyer Requirement Sourcing</h3><p>Research potential suppliers based on product, grade, quantity, technical specifications and delivery location.</p></article>
-<article class="fs-card"><div class="fs-icon">🎯</div><h3>Buyer Lead Generation</h3><p>Identify relevant buyer prospects for foundries, manufacturers, dealers and industrial suppliers.</p></article>
-<article class="fs-card"><div class="fs-icon">🤝</div><h3>Buyer–Supplier Matching</h3><p>Shortlist suitable businesses and coordinate introductions after reviewing the requirement and consent.</p></article>
-<article class="fs-card"><div class="fs-icon">📊</div><h3>Industry Research</h3><p>Customized company discovery, market mapping and business research for foundry-related products and services.</p></article>
-<article class="fs-card"><div class="fs-icon">🌐</div><h3>International Business Discovery</h3><p>Research potential overseas buyers, suppliers and business channels for relevant industrial requirements.</p></article>
-<article class="fs-card"><div class="fs-icon">📣</div><h3>Business Promotion</h3><p>Help relevant industrial businesses present their products, capabilities and service offerings to the right audience.</p></article>
+<section class="fs-section fs-section-alt" id="directory"><div class="fs-wrap"><div class="fs-heading"><small>Industrial directory</small><h2>13 industry categories. One connected discovery experience.</h2><p>Use the directory to explore the companies, products, services and industrial capabilities that matter to your requirements.</p></div><div class="fs-grid">
+<article class="fs-card"><div class="fs-icon">🏭</div><h3>Foundries & Casting Manufacturers</h3><p>Explore casting capabilities, processes, material grades and production profiles.</p><a href="https://foundrysphere-backend.onrender.com/search-directory.html">Find Foundries ↗</a></article>
+<article class="fs-card"><div class="fs-icon">🎯</div><h3>Casting User / Casting Buyers</h3><p>Discover industrial buyers and their casting applications and requirements.</p><a href="https://foundrysphere-backend.onrender.com/search-directory.html">Find Buyers ↗</a></article>
+<article class="fs-card"><div class="fs-icon">🧪</div><h3>Foundry Raw Materials & Consumables</h3><p>Resins, coatings, fluxes, ferroalloys, sand, refractories and consumables.</p><a href="https://foundrysphere-backend.onrender.com/search-directory.html">Find Suppliers ↗</a></article>
+<article class="fs-card"><div class="fs-icon">⚙️</div><h3>Machinery & Equipment</h3><p>Discover machinery, equipment, plant solutions and technical capabilities.</p><a href="https://foundrysphere-backend.onrender.com/search-directory.html">Explore Equipment ↗</a></article>
+<article class="fs-card"><div class="fs-icon">🧰</div><h3>Industrial Services & Supporting Categories</h3><p>Find relevant service providers, technical support and related industry resources.</p><a href="https://foundrysphere-backend.onrender.com/search-directory.html">Browse Directory ↗</a></article>
+<article class="fs-card"><div class="fs-icon">🌐</div><h3>International Discovery</h3><p>Explore cross-border business lead services and international supplier discovery.</p><a href="#leads-services">Explore Lead Services ↗</a></article>
+</div><div style="text-align:center;margin-top:24px"><a class="fs-btn fs-btn-orange" href="https://foundrysphere-backend.onrender.com/search-directory.html">Search the Full Directory ↗</a></div></div></section>
+<section class="fs-section" id="leads-services"><div class="fs-wrap"><div class="fs-heading"><small>Leads & Services</small><h2>Seven services to support relevant business connections</h2><p>Lead availability, matching and contact access follow the applicable verification and paid-unlock rules. No subscription plans are promoted here.</p></div><div class="fs-services">
+<div class="fs-service"><span class="fs-icon">🛒</span><div><h3>Buyer Leads for Suppliers</h3><p>Buying requirements matched to relevant suppliers; selected contact details may be protected.</p><a href="https://foundrysphere-backend.onrender.com/service-details.html?service=buyer-leads">Explore Buyer Leads ↗</a></div></div>
+<div class="fs-service"><span class="fs-icon">🏷️</span><div><h3>Supplier Leads for Buyers</h3><p>Discover suppliers and relevant business capabilities for sourcing requirements.</p><a href="https://foundrysphere-backend.onrender.com/service-details.html?service=supplier-leads">Explore Supplier Leads ↗</a></div></div>
+<div class="fs-service"><span class="fs-icon">📚</span><div><h3>Verified Customer Database</h3><p>Access curated company/customer directory data according to the selected offering.</p><a href="https://foundrysphere-backend.onrender.com/service-details.html?service=verified-customer-database">Explore Database Service ↗</a></div></div>
+<div class="fs-service"><span class="fs-icon">🔥</span><div><h3>Hot Buying Requirements</h3><p>Review high-intent buying requirements with paid contact unlock where applicable.</p><a href="https://foundrysphere-backend.onrender.com/service-details.html?service=hot-buying-requirements">Explore Hot Leads ↗</a></div></div>
+<div class="fs-service"><span class="fs-icon">🤝</span><div><h3>Buyer–Supplier Matching</h3><p>Get matching support based on product, category and sourcing needs.</p><a href="https://foundrysphere-backend.onrender.com/service-details.html?service=buyer-supplier-matching">Explore Matching ↗</a></div></div>
+<div class="fs-service"><span class="fs-icon">📈</span><div><h3>Market Intelligence & Reports</h3><p>Custom market research and import/export insights for business decisions.</p><a href="https://foundrysphere-backend.onrender.com/service-details.html?service=import-export-market-reports">Explore Reports ↗</a></div></div>
+<div class="fs-service"><span class="fs-icon">⭐</span><div><h3>Verified Supplier Promotion</h3><p>Promote verified supplier discovery and visibility to relevant audiences.</p><a href="https://foundrysphere-backend.onrender.com/service-details.html?service=verified-supplier-promotion">Explore Promotion ↗</a></div></div>
 </div></div></section>
-<section class="fs-section"><div class="fs-wrap"><div class="fs-heading"><small>Industry focus</small><h2>Only Foundry & Associated Industries</h2><p>Our network is structured around the needs of casting buyers, foundries and the businesses that support them.</p></div>
-<div class="fs-categories">
-<div class="fs-category"><span>01</span>Casting Users / Casting Buyers</div><div class="fs-category"><span>02</span>Casting Manufacturers / Foundries</div><div class="fs-category"><span>03</span>Foundry Raw Materials & Consumables</div><div class="fs-category"><span>04</span>Foundry Machinery & Equipment</div><div class="fs-category"><span>05</span>Pattern / Die / Mold</div><div class="fs-category"><span>06</span>Testing & Metallurgical Laboratories</div><div class="fs-category"><span>07</span>Technical Consultants & Services</div><div class="fs-category"><span>08</span>Software Providers</div><div class="fs-category"><span>09</span>Job Work & Industrial Services</div><div class="fs-category"><span>10</span>Training Institutions / Education</div><div class="fs-category"><span>11</span>Foundry Publications</div><div class="fs-category"><span>12</span>Certification & Compliance Services</div><div class="fs-category"><span>13</span>Other Products / Service Providers</div>
+<section class="fs-section fs-section-alt" id="how"><div class="fs-wrap"><div class="fs-heading"><small>How it works</small><h2>One workflow, accessible through WhatsApp and the web</h2><p>Core actions follow the same FoundrySphere rules, including member verification and superadmin review.</p></div><div class="fs-workflow">
+<div class="fs-step"><b>STEP 01</b><h3>Start as Visitor</h3><p>Open WhatsApp or select a web workflow and choose the service you need.</p></div>
+<div class="fs-step"><b>STEP 02</b><h3>Join Free</h3><p>Complete the short registration and OTP verification flow.</p></div>
+<div class="fs-step"><b>STEP 03</b><h3>Get Verified</h3><p>Superadmin review confirms the member account and permissions.</p></div>
+<div class="fs-step"><b>STEP 04</b><h3>Use Member Services</h3><p>Search directory, post requirements, access leads and manage your profile.</p></div>
+<div class="fs-step"><b>STEP 05</b><h3>Connect & Get Support</h3><p>Use the website or WhatsApp for notifications, support and next steps.</p></div>
 </div></div></section>
-<section class="fs-section fs-alt"><div class="fs-wrap"><div class="fs-heading"><small>How it works</small><h2>From enquiry to business introduction</h2><p>A simple, team-assisted process. We do not claim every enquiry is an active order or every prospect is a verified buyer.</p></div>
-<div class="fs-steps"><article class="fs-step"><b>STEP 01</b><h3>Submit Enquiry</h3><p>Tell us whether you are buying or supplying and share relevant details.</p></article><article class="fs-step"><b>STEP 02</b><h3>Initial Review</h3><p>Our team reviews the information and may contact you for clarification.</p></article><article class="fs-step"><b>STEP 03</b><h3>Research</h3><p>We research suitable businesses and assess available public information.</p></article><article class="fs-step"><b>STEP 04</b><h3>Shortlist</h3><p>Potential matches are shortlisted for relevance and further confirmation.</p></article><article class="fs-step"><b>STEP 05</b><h3>Introduction</h3><p>Subject to consent and agreed service terms, we facilitate an introduction.</p></article></div>
-</div></section>
-<section class="fs-section"><div class="fs-wrap"><div class="fs-cta"><div><h2>Have a foundry-related business requirement?</h2><p>Share your requirement with our team. We will review it and explain the next steps and any applicable service fee before proceeding.</p></div><a class="fs-btn fs-orange" href="buyer.html">Send Your Enquiry</a></div></div></section>
-<section class="fs-section fs-alt" id="contact"><div class="fs-wrap"><div class="fs-heading"><small>Contact</small><h2>Let's build the right industrial connection</h2><p>Contact the FoundrySphere team for buyer sourcing, supplier discovery and business enquiries.</p></div><div class="fs-choice"><article class="fs-choice-card"><h3>WhatsApp</h3><p>Chat with our team for an initial discussion.</p><a class="fs-btn fs-green" href="https://wa.me/919822539394?text=Hello%20FoundrySphere" target="_blank" rel="noopener">Chat on WhatsApp</a></article><article class="fs-choice-card"><h3>Email</h3><p>Send your detailed business enquiry by email.</p><a class="fs-btn fs-outline" href="mailto:enquiry@foundrysphere.com">enquiry@foundrysphere.com</a></article></div></div></section>
+<section class="fs-section" id="contact"><div class="fs-wrap"><div class="fs-cta"><div><h2>Ready to connect with FoundrySphere?</h2><p>Choose either channel: register and login directly on the website, or open WhatsApp and send “Hi” to +91 98225 39394. WhatsApp chat is optional for website services; verification OTP delivery currently uses WhatsApp.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="fs-btn fs-btn-orange" href="https://foundrysphere-backend.onrender.com/join-membership-type.html">Join Free on Website ↗</a><a class="fs-btn fs-btn-outline" href="https://foundrysphere-backend.onrender.com/website-member-login.html">Member Login ↗</a><a class="fs-btn fs-btn-green" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">WhatsApp ↗</a></div></div></div></section>
 </main>
-<footer class="fs-footer"><div class="fs-wrap"><div class="fs-footer-grid"><div><img class="fs-footer-logo" src="assets/foundrysphere-final-logo.png" alt="FoundrySphere"><p>India's Foundry Network. Connected to the World.<br>CONNECT · SOURCE · GROW</p></div><div><h4>Explore</h4><a href="buyer.html">For Buyers</a><a href="seller.html">For Sellers</a><a href="services.html">Our Services</a><a href="industries.html">Industry Categories</a><a href="how-it-works.html">How It Works</a></div><div><h4>Information</h4><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="terms.html">Terms & Conditions</a><a href="privacy.html">Privacy Policy</a></div></div><div class="fs-bottom"><span>© <span data-year>2026</span> FoundrySphere. All rights reserved.</span><span>Connect · Source · Grow</span></div></div></footer>
+<footer class="fs-footer"><div class="fs-wrap"><div class="fs-footer-grid"><div><img class="fs-footer-logo" src="assets/foundrysphere-final-logo.png" alt="FoundrySphere"><p>India's Foundry Network. Connected to the World.<br>Connect · Source · Grow</p></div><div><h4>Platform</h4><a href="#platform">Join Free</a><a href="#directory">Search Directory</a><a href="#platform">Post Requirements</a><a href="#platform">Leads & Notifications</a><a href="https://foundrysphere-backend.onrender.com/help-centre.html">Help Centre</a></div><div><h4>Leads & Services</h4><a href="#leads-services">Buyer & Supplier Leads</a><a href="#leads-services">Verified Customer Database</a><a href="#leads-services">Hot Buying Requirements</a><a href="#leads-services">Matching & Market Reports</a><a href="#leads-services">Supplier Promotion</a><a href="terms.html">Terms & Conditions</a><a href="privacy.html">Privacy Policy</a></div></div><div class="fs-footline"><span>© 2026 FoundrySphere. All rights reserved.</span><span><a style="display:inline" href="mailto:enquiry@foundrysphere.com">enquiry@foundrysphere.com</a> · <a style="display:inline" href="https://wa.me/919822539394?text=Hi" target="_blank" rel="noopener">WhatsApp +91 98225 39394</a></span></div></div></footer>
 <script src="script.js"></script>
+<script src="member-auth.js?v=5"></script>
 </body></html>
