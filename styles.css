@@ -891,3 +891,10 @@ body .hero-copy h1{
   letter-spacing:-.25px!important;
   line-height:1.18!important;
 }
+
+
+/* International phone input layout for buyer and seller enquiry forms. */
+.phone-row{display:grid;grid-template-columns:minmax(150px,38%) minmax(0,1fr);gap:8px;align-items:start}
+.phone-row select,.phone-row input{width:100%;min-width:0}
+.phone-row input[hidden]{display:none!important}
+@media(max-width:520px){.phone-row{grid-template-columns:minmax(0,1fr)} }
