@@ -24,7 +24,7 @@ const otherServiceCards=[
 ["🌐","Export & Intelligence Reports","Request import-export market intelligence and trade reports.",APP+"/service-details.html?service=import-export-market-reports","Explore Reports ↗"]
 ];
 function escapeHtml(v){return String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function renderPlatform(cards){if(!platformCards)return;platformCards.innerHTML=cards.map(c=>'<article class="fs-card"><div class="fs-icon">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><a href="'+c[3]+'"'+(c[3].startsWith("#")?' class="fs-profile-link"':'')+'>'+c[4]+'</a></article>').join("");}
+function renderPlatform(cards){if(!platformCards)return;platformCards.innerHTML=cards.map(c=>'<article class="fs-card"><div class="fs-icon">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><a href="'+c[3]+'"'+(c[3]==="#fs-profile-management"?' class="fs-profile-link"':'')+'>'+c[4]+'</a></article>').join("");}
 function renderServiceDashboard(){if(!serviceGrid)return;serviceGrid.innerHTML=otherServiceCards.map(c=>'<div class="fs-service"><span class="fs-icon">'+c[0]+'</span><div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><a href="'+c[3]+'">'+c[4]+'</a></div></div>').join("");}
 
 function setStateHeadings(isMember){if(platformHeading)platformHeading.textContent="FoundrySphere Dashboard";if(platformIntro)platformIntro.textContent=isMember?"Your member dashboard: update your profile, post requirements, explore leads, use other services and get support.":"Join free, post a requirement, explore latest leads, access other services or get support.";if(serviceHeading)serviceHeading.textContent="Other Services";if(serviceIntro)serviceIntro.textContent="Customer Database and Export & Intelligence Reports are available here.";}
