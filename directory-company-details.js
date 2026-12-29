@@ -338,7 +338,7 @@ async function loadDirectoryContact(id,source){
    return;
   }
   if(statusResponse.status===401||memberType==="VISITOR"){
-   showContactMessage("Join FoundrySphere FREE as a Basic Member to send an inquiry to this company.");
+   showContactMessage("Join FoundrySphere as a Verified Member to send an inquiry to this company.");
    $("messageBtn").textContent="Message";
    $("messageBtn").classList.remove("hidden");
    $("upgradeContactBtn").classList.add("hidden");
@@ -354,14 +354,14 @@ async function loadDirectoryContact(id,source){
   }
   // Master-directory records use the same Basic inquiry flow; Premium users
   // can resolve their protected contact details through the premium-only endpoint.
-  if(source!=="member"&&["BASIC","INDIVIDUAL_BASIC"].includes(memberType)){
+  if(source!=="member"&&["VERIFIED_MEMBER","BASIC","INDIVIDUAL_BASIC"].includes(memberType)){
    showContactMessage("This directory listing is not linked to an active member contact profile. You can send an inquiry through FoundrySphere.");
    $("messageBtn").textContent="Message";
    $("messageBtn").classList.remove("hidden");
    $("upgradeContactBtn").classList.add("hidden");
    return;
   }
-  if(memberType==="NOT_ELIGIBLE"||!["BASIC","PREMIUM","INDIVIDUAL_BASIC","INDIVIDUAL_PREMIUM"].includes(memberType)){
+  if(memberType==="NOT_ELIGIBLE"||!["VERIFIED_MEMBER","BASIC","PREMIUM","INDIVIDUAL_BASIC","INDIVIDUAL_PREMIUM"].includes(memberType)){
    showContactMessage("Your current FoundrySphere profile cannot send directory inquiries. Please return to WhatsApp and use Help & Support.");
    $("messageBtn").textContent="Help & Support";
    $("messageBtn").classList.remove("hidden");
@@ -369,7 +369,7 @@ async function loadDirectoryContact(id,source){
    contactState.actionMode="support";
    return;
   }
-  if(["BASIC","INDIVIDUAL_BASIC"].includes(memberType)){
+  if(["VERIFIED_MEMBER","BASIC","INDIVIDUAL_BASIC"].includes(memberType)){
    showContactMessage("");
    $("messageBtn").textContent="Message";
    $("messageBtn").classList.remove("hidden");
