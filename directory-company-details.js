@@ -376,7 +376,7 @@ async function loadDirectoryContact(id,source){
    $("upgradeContactBtn").classList.add("hidden");
    return;
   }
-  var response=await fetch("https://app.foundrysphere.com/api/directory-web-handoff/directory-contact/"+encodeURIComponent(id)+"?source="+encodeURIComponent(source),{headers:{"Accept":"application/json"},cache:"no-store"});
+  var response=await fetch("https://app.foundrysphere.com/api/directory-web-handoff/directory-contact/"+encodeURIComponent(id)+"?source="+encodeURIComponent(source),{headers:{"Accept":"application/json"},cache:"no-store",credentials:"include"});
   var data=await response.json().catch(function(){return {success:false,message:"Unable to load company contact details."}});
   if(!response.ok||data.success===false)throw new Error(data.message||"Unable to load company contact details.");
   var companyPremium=["PREMIUM","INDIVIDUAL_PREMIUM"].includes(memberType);
