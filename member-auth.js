@@ -1,6 +1,6 @@
 (function(){ "use strict";
 const root=document.getElementById("fs-member-auth");if(!root)return;
-const API="https://foundrysphere-backend.onrender.com",APP="https://app.foundrysphere.com",LOGIN=API+"/website-member-login.html",WA="https://wa.me/919822539394?text=Hi";
+const API="https://app.foundrysphere.com",APP="https://app.foundrysphere.com",LOGIN=APP+"/website-member-login.html",WA="https://wa.me/919822539394?text=Hi";
 const platformCards=document.querySelector("#platform .fs-grid");
 const platformHeading=document.querySelector("#platform .fs-heading h2"),platformIntro=document.querySelector("#platform .fs-heading p");
 const serviceGrid=document.querySelector("#leads-services .fs-services");
