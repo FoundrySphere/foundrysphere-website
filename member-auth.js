@@ -8,15 +8,18 @@ const serviceHeading=document.querySelector("#leads-services .fs-heading h2"),se
 const guestCards=[
 ["🆓","Join Free","Register as a Company / Business or Individual Member and verify your mobile number.",APP+"/join-membership-type.html","Join Free ↗"],
 ["🔎","Search Directory","Search companies, casting buyers, products and services across the FoundrySphere directory.","/directory.html","Search Directory ↗"],
-["📝","Post Your Requirements","Post buying requirements, business opportunities, events or used machinery requirements.",APP+"/member-post-requirement.html","Post Requirement ↗"],
-["📣","Latest Leads & Opportunities","Explore published requirements, business opportunities, events and used machinery leads.",APP+"/latest-leads-opportunities-visitor.html","Latest Leads ↗"],
-["💬","Contact & Help","Contact FoundrySphere and get support.",APP+"/help-centre.html","Contact & Help ↗"]
+["📝","Post Your Requirements","Submit a buying requirement, business opportunity, event or used-machinery post as a visitor.",APP+"/guest-requirement-posting.html","Post Requirement ↗"],
+["📣","Latest Leads & Opportunities","Explore visitor-accessible buying requirements, business opportunities, events and used-machinery leads.",APP+"/latest-leads-opportunities-visitor.html","Latest Leads ↗"],
+["💬","Contact Us","Contact FoundrySphere and get support.",APP+"/help-centre.html","Contact Us ↗"]
 ];
 const memberCards=[
-["👤","My Profile & Settings","Update your profile or securely change your registered mobile number.","#fs-profile-settings","Open Settings ↗"],
-["📝","Post Your Requirements","Post buying requirements, business opportunities, events or used machinery (Buy / Sell).",APP+"/member-post-requirement.html","Post Requirement ↗"],
-["📋","All Leads & Manage My Leads","View all available leads and manage your own posted requirements.",APP+"/my-posts-updates.html","Manage My Leads ↗"],
-["🗂️","Other Services","Customer Database, Export & Intelligence Report, Supplier Leads, Buyer-Seller Matching and Advertisement & Promotion.","#leads-services","Open Other Services ↗"],
+["📝","Post Requirements & Manage","Post buying requirements, business opportunities, events or used machinery and manage the posting workflow.",APP+"/member-post-requirement.html","Post Requirements ↗"],
+["📋","All Leads & Manage My Leads","View available leads and manage your own posted requirements.",APP+"/my-posts-updates.html","Manage My Leads ↗"],
+["🏷️","Supplier Leads","Discover supplier leads relevant to your sourcing requirements.",APP+"/service-details.html?service=supplier-leads","Supplier Leads ↗"],
+["🤝","Buyer-Seller Matching","Get matched with relevant buyers and suppliers.",APP+"/service-details.html?service=buyer-supplier-matching","Buyer-Seller Matching ↗"],
+["📚","Customer Database","Explore verified India and international customer database services.",APP+"/service-details.html?service=verified-customer-database","Customer Database ↗"],
+["📈","Export & Intelligence Report","Request import-export market intelligence and trade reports.",APP+"/service-details.html?service=import-export-market-reports","Explore Reports ↗"],
+["⭐","Advertisement & Promotion","Promote your verified company and supplier profile.",APP+"/service-details.html?service=verified-supplier-promotion","Advertisement & Promotion ↗"],
 ["🛟","Help & Support","Get member assistance, FAQs and FoundrySphere support.",APP+"/help-centre.html","Help & Support ↗"]
 ];
 const otherServiceCards=[
@@ -32,9 +35,15 @@ function renderServiceDashboard(){if(!serviceGrid)return;serviceGrid.innerHTML=o
 
 function setStateHeadings(isMember){if(platformHeading)platformHeading.textContent="FoundrySphere Dashboard";if(platformIntro)platformIntro.textContent=isMember?"Your member dashboard: update your profile, post requirements, explore leads, use other services and get support.":"Join free, search the directory, post requirements, explore latest leads and contact support.";if(serviceHeading)serviceHeading.textContent="Other Services";if(serviceIntro)serviceIntro.textContent="Customer Database, Export & Intelligence Report, Supplier Leads, Buyer-Seller Matching, and Advertisement & Promotion are available here."}
 function setPublicAuthCtasVisible(visible){
- document.querySelectorAll('a[href*="join-membership-type.html"],a[href*="website-member-login.html"]').forEach(link=>{
+ const authLink=/^(join free|join us|join free on website|start website registration|member login|login to member dashboard)$/i;
+ document.querySelectorAll('a[href*="join-membership-type.html"],a[href*="website-member-login.html"],a').forEach(link=>{
+  const label=String(link.textContent||"").replace(/[↗→]/g,"").trim().replace(/\\s+/g," ");
+  if(!link.matches('a[href*="join-membership-type.html"],a[href*="website-member-login.html"]')&&!authLink.test(label))return;
+  link.hidden=!visible;
   link.style.display=visible?"":"none";
-  if(visible)link.removeAttribute("aria-hidden");else link.setAttribute("aria-hidden","true");
+  if(visible){link.removeAttribute("aria-hidden");}else{link.setAttribute("aria-hidden","true");}
+  const card=link.closest(".fs-card");
+  if(card&&/join free|start website registration|member login/i.test(card.textContent||""))card.hidden=!visible;
  });
 }
 function bindProfileLinks(){
@@ -68,7 +77,9 @@ function bindProfileLinks(){
   });
  });
 }
-function renderDashboard(isMember,name){const cards=isMember?memberCards:guestCards;setStateHeadings(isMember);renderPlatform(cards);if(serviceGrid){serviceGrid.hidden=!isMember;serviceGrid.setAttribute("aria-hidden",isMember?"false":"true");}if(isMember)renderServiceDashboard();
+function renderDashboard(isMember,name){const cards=isMember?memberCards:guestCards;setStateHeadings(isMember);renderPlatform(cards);
+if(serviceGrid){serviceGrid.hidden=true;serviceGrid.setAttribute("aria-hidden","true");}
+const serviceSection=document.getElementById("leads-services");if(serviceSection){serviceSection.hidden=true;serviceSection.setAttribute("aria-hidden","true");}
 const safe=escapeHtml(name||"Verified Member");
 setPublicAuthCtasVisible(!isMember);
 root.innerHTML=isMember?'<span style="display:inline-flex;align-items:center;gap:8px;background:#eaf5ef;border:1px solid #c9e6d7;color:#145b43;padding:10px 14px;border-radius:999px;font-weight:800;font-size:14px">👋 Welcome, '+safe+'</span><a class="fs-btn fs-btn-outline fs-profile-settings-link" href="#fs-profile-settings">My Profile &amp; Settings</a><button id="fs-member-logout" type="button" class="fs-btn" style="background:#fff;border:1px solid #d3dde8;color:#18314f">Log Out</button><a class="fs-btn fs-btn-green" href="'+WA+'" target="_blank" rel="noopener">WhatsApp ↗</a>':'<a class="fs-btn fs-btn-orange" href="'+LOGIN+'">Member Login</a><a class="fs-btn fs-btn-green" href="'+WA+'" target="_blank" rel="noopener">Say “Hi” on WhatsApp ↗</a>';
