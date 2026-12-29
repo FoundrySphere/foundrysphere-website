@@ -57,11 +57,11 @@ async function init(){
   if(status.memberType==="VISITOR"){showVisitor();return}
   if(status.memberType==="PENDING"){showPending();return}
   if(status.memberType==="NOT_ELIGIBLE"){showNotEligible();return}
-  if(!["BASIC","PREMIUM","INDIVIDUAL_BASIC","INDIVIDUAL_PREMIUM"].includes(status.memberType)){showPending();return}
+  if(!["VERIFIED_MEMBER","BASIC","PREMIUM","INDIVIDUAL_BASIC","INDIVIDUAL_PREMIUM"].includes(status.memberType)){showPending();return}
   intro.textContent="";
   senderMemberType=String(status.memberType||"").toUpperCase();
-  targetNameLabel.textContent=(senderMemberType==="BASIC"||senderMemberType==="INDIVIDUAL_BASIC")?"FoundrySphere Member":targetName;
-  premiumPromo.hidden=senderMemberType==="PREMIUM"||senderMemberType==="INDIVIDUAL_PREMIUM";
+  targetNameLabel.textContent=(["VERIFIED_MEMBER","BASIC","INDIVIDUAL_BASIC"].includes(senderMemberType))?"FoundrySphere Member":targetName;
+  premiumPromo.hidden=true;
   senderName.textContent=status.displayName||"Verified FoundrySphere Member";
   showMessage(subject ? "Enter your message about this buying requirement below. FoundrySphere will route it according to your membership." : "Enter your business requirement or question below to contact this company.","success");
   visitorActions.hidden=true;form.hidden=false;messageField.focus();
@@ -82,7 +82,7 @@ form.addEventListener("submit",async function(event){
   var resultData=await request("/api/directory-web-handoff/inquiries",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({targetId:targetId,targetSource:targetSource,message:submittedMessage})});
   form.hidden=true;afterActions.hidden=false;
   if(resultData.targetName && targetNameLabel) targetNameLabel.textContent=resultData.targetName;
-  premiumPromo.hidden=senderMemberType==="PREMIUM"||senderMemberType==="INDIVIDUAL_PREMIUM";
+  premiumPromo.hidden=true;
   var pendingReview = resultData.status === "PENDING_ADMIN_APPROVAL";
    var delivered = resultData.status === "DELIVERED" && (resultData.recipientWhatsAppSent || resultData.recipientTelegramSent);
    var confirmationText;
