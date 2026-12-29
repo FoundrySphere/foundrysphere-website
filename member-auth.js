@@ -37,7 +37,7 @@ function setStateHeadings(isMember){if(platformHeading)platformHeading.textConte
 function setPublicAuthCtasVisible(visible){
  const authLink=/^(join free|join us|join free on website|start website registration|member login|login to member dashboard)$/i;
  document.querySelectorAll('a[href*="join-membership-type.html"],a[href*="website-member-login.html"],a').forEach(link=>{
-  const label=String(link.textContent||"").replace(/[↗→]/g,"").trim().replace(/\\s+/g," ");
+  const label=String(link.textContent||"").replace(/[↗→]/g,"").trim().replace(/\s+/g," ");
   if(!link.matches('a[href*="join-membership-type.html"],a[href*="website-member-login.html"]')&&!authLink.test(label))return;
   link.hidden=!visible;
   link.style.display=visible?"":"none";
