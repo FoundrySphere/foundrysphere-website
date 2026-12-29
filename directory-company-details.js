@@ -5,7 +5,7 @@ var params=new URLSearchParams(window.location.search);
 function text(value){return value===null||value===undefined?"":String(value).trim()}
 function normalizeKey(value){return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g,"")}
 function escText(value){return text(value)}
-function api(url){var controller=typeof AbortController!=="undefined"?new AbortController():null;var timer=controller?setTimeout(function(){controller.abort()},12000):null;return fetch("https://app.foundrysphere.com"+url,{headers:{"Accept":"application/json"},signal:controller?controller.signal:undefined}).then(async function(response){var data=await response.json().catch(function(){return {success:false,message:"The directory returned an invalid response."}});if(!response.ok||data.success===false)throw new Error(data.message||"Unable to load company details.");return data}).catch(function(error){if(error&&error.name==="AbortError")throw new Error("Company details took too long to load. Please select New Search and try again.");throw error}).finally(function(){if(timer)clearTimeout(timer)})}
+function api(url){var controller=typeof AbortController!=="undefined"?new AbortController():null;var timer=controller?setTimeout(function(){controller.abort()},12000):null;return fetch("https://app.foundrysphere.com"+url,{headers:{"Accept":"application/json"},credentials:"include",signal:controller?controller.signal:undefined}).then(async function(response){var data=await response.json().catch(function(){return {success:false,message:"The directory returned an invalid response."}});if(!response.ok||data.success===false)throw new Error(data.message||"Unable to load company details.");return data}).catch(function(error){if(error&&error.name==="AbortError")throw new Error("Company details took too long to load. Please select New Search and try again.");throw error}).finally(function(){if(timer)clearTimeout(timer)})}
 function categoryImageKey(category){var c=text(category).toLowerCase();if(/casting user|casting buyer/.test(c))return "casting_users";if(/consumable|chemical|resin|coating|flux|sand|ferro|refractory|alloy/.test(c))return "foundry_consumables";if(/machinery|equipment|machine|plant|accessor/.test(c))return "foundry_machinery_equipment";if(/pattern|die|mold|mould|tooling/.test(c))return "pattern_die_mold";if(/laborator|testing|metallurg|inspection/.test(c))return "testing_metallurgical_laboratories";if(/consult|technical service|engineering service/.test(c))return "technical_consultants_services";if(/software|digital|erp|automation software/.test(c))return "software_providers";if(/job work|industrial service|maintenance|repair/.test(c))return "job_work_industrial_services";if(/certification|compliance|management system|iso/.test(c))return "certification_compliance";if(/training|education|institution/.test(c))return "training_education_publications";if(/publication|journal|textbook|technical paper/.test(c))return "foundry_publications";if(/other product|other service|service provider/.test(c))return "other_products_service_providers";if(/casting manufacturer|foundry manufacturer|foundry|casting|manufacturer/.test(c))return "casting_manufacturers";return "other_products_service_providers"}
 function stableVariant(value){var s=String(value||"");var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)%12}
 var labels={
@@ -297,9 +297,9 @@ function fillList(element,entries,filter){
  return count;
 }
 function safeReturnTo(){
- var raw=params.get("returnTo")||"/search-directory.html";
- try{var url=new URL(raw,window.location.origin);if(url.origin===window.location.origin&&url.pathname==="/search-directory.html")return url.pathname+url.search; }catch(e){}
- return "/search-directory.html";
+ var raw=params.get("returnTo")||"/directory.html";
+ try{var url=new URL(raw,window.location.origin);if(url.origin===window.location.origin&&url.pathname==="/directory.html")return url.pathname+url.search; }catch(e){}
+ return "/directory.html";
 }
 function navigateBackToResults(){
  var url=new URL(safeReturnTo(),window.location.origin);
@@ -326,7 +326,7 @@ async function loadDirectoryContact(id,source){
  $("whatsappCompanyBtn").classList.add("hidden");
  contactState.inquiryUrl=inquiryUrlFor(id,source);
  try{
-  var statusResponse=await fetch("https://app.foundrysphere.com/api/directory-web-handoff/status",{headers:{"Accept":"application/json"},cache:"no-store"});
+  var statusResponse=await fetch("https://app.foundrysphere.com/api/directory-web-handoff/status",{credentials:"include",headers:{"Accept":"application/json"},cache:"no-store"});
   var statusData=await statusResponse.json().catch(function(){return {memberType:"VISITOR"}});
   var memberType=String(statusData.memberType||"VISITOR").toUpperCase();
   var teamPermissions=Array.isArray(statusData.menuPermissions)?statusData.menuPermissions:[];
@@ -445,13 +445,13 @@ function showError(error){
 }
 async function enableShortlistButton(id,source){
  if(source!=="member"&&source!=="master")return;
- try{var status=await fetch("https://app.foundrysphere.com/api/saved-searches-web/status",{headers:{"Accept":"application/json"}});if(!status.ok)return;var data=await status.json();if(data.success&&data.premiumActive){$("shortlistCompanyBtn").classList.remove("hidden");$("shortlistCompanyBtn").addEventListener("click",async function(){var button=$("shortlistCompanyBtn");button.disabled=true;try{var response=await fetch("https://app.foundrysphere.com/api/saved-searches-web/shortlisted-companies",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({companyId:id,source:source})});var result=await response.json();if(!response.ok||result.success===false)throw new Error(result.message||"Unable to shortlist this company.");button.textContent="✓ Shortlisted";button.disabled=true;}catch(error){showContactMessage(error.message||"Unable to shortlist this company.",true);button.disabled=false}})}}catch(e){}
+ try{var status=await fetch("https://app.foundrysphere.com/api/saved-searches-web/status",{credentials:"include",headers:{"Accept":"application/json"}});if(!status.ok)return;var data=await status.json();if(data.success&&data.premiumActive){$("shortlistCompanyBtn").classList.remove("hidden");$("shortlistCompanyBtn").addEventListener("click",async function(){var button=$("shortlistCompanyBtn");button.disabled=true;try{var response=await fetch("https://app.foundrysphere.com/api/saved-searches-web/shortlisted-companies",{credentials:"include",method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({companyId:id,source:source})});var result=await response.json();if(!response.ok||result.success===false)throw new Error(result.message||"Unable to shortlist this company.");button.textContent="✓ Shortlisted";button.disabled=true;}catch(error){showContactMessage(error.message||"Unable to shortlist this company.",true);button.disabled=false}})}}catch(e){}
 }
 async function init(){
  var id=text(params.get("id")),source=text(params.get("source"));
  if(!id){showError(new Error("The selected company record is missing."));return}
  try{
-  var response=await api("https://app.foundrysphere.com/api/members/directory-search/"+encodeURIComponent(id)+"?source="+encodeURIComponent(source));
+  var response=await api("/api/members/directory-search/"+encodeURIComponent(id)+"?source="+encodeURIComponent(source));
   var detail=response.details||{};
   if(source==="member")contactState.inquiryUrl=inquiryUrlFor(id,source);
   if(detail.message)throw new Error(detail.message);
@@ -539,9 +539,9 @@ function bindIfPresent(id,event,handler){
 }
 // Bind only controls present in this page version. Older/cached HTML variants may omit optional controls.
 bindIfPresent("backResultsBtn","click",navigateBackToResults);
-bindIfPresent("newSearchBtn","click",function(){window.location.href="/search-directory.html"});
+bindIfPresent("newSearchBtn","click",function(){window.location.href="/directory.html"});
 bindIfPresent("returnToWhatsAppPageBtn","click",returnToWhatsApp);
-bindIfPresent("errorNewSearch","click",function(){window.location.href="/search-directory.html"});
+bindIfPresent("errorNewSearch","click",function(){window.location.href="/directory.html"});
 
 bindIfPresent("returnToWhatsAppContact","click",function(){var b=document.getElementById("foundrysphere-global-close");if(b)b.click();else returnToWhatsApp()});
 
