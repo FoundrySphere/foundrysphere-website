@@ -126,7 +126,7 @@ $("closePageBtn").addEventListener("click",async function(){
  button.setAttribute("aria-label","Returning to FoundrySphere chat");
  button.title="Returning to FoundrySphere chat";
  try{
-  var response=await fetch("https://app.foundrysphere.com/api/notifications-dashboard/return-to-whatsapp",{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Accept":"application/json","Content-Type":"application/json"},body:"{}"});
+  var response=await fetch("https://app.foundrysphere.com/api/notifications-dashboard/return-to-whatsapp",{method:"POST",credentials:"include",cache:"no-store",headers:{"Accept":"application/json","Content-Type":"application/json"},body:"{}"});
   var data=await response.json().catch(function(){return {}});
   if(!response.ok||data.success!==true||data.sent!==true)console.warn("[FoundrySphere] Dashboard return message was not confirmed; opening chat anyway.",data.message||response.status);
  }catch(error){console.warn("[FoundrySphere] Dashboard return request failed; opening chat anyway.",error)}
