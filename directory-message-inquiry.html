@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send an Inquiry | FoundrySphere</title>
+<style>
+:root{--green:#176b52;--ink:#173b36;--line:#dce6e2;--muted:#61736f;--soft:#f4f7f5}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);color:#203632;font:16px/1.5 Arial,sans-serif}
+.close-page{position:fixed;top:14px;right:18px;z-index:1000;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font:24px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(20,60,45,.12)}
+.wrap{max-width:640px;margin:0 auto;padding:18px}.brand{display:flex;align-items:center;gap:12px;margin:0 0 22px}.brand-logo{width:86px;height:66px;object-fit:contain;border-radius:8px;background:#fff}.brand-name{font-size:22px;font-weight:700;color:var(--ink)}.muted{font-size:13px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 5px 18px rgba(20,60,45,.05)}h1{font-size:22px;line-height:1.35;color:var(--ink);margin:0 0 12px}p{margin:0 0 18px}
+.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:14px;font-weight:600}.field input,.field textarea{width:100%;min-height:46px;border:1px solid #cbd9d3;border-radius:9px;padding:11px 12px;font:16px Arial,sans-serif;font-family:Arial,sans-serif;resize:vertical}
+.actions{display:grid;gap:10px;margin-top:16px}.btn{display:flex;justify-content:center;align-items:center;min-height:46px;padding:11px 14px;border:1px solid #cbd9d3;border-radius:9px;background:#fff;color:var(--ink);font:600 15px Arial,sans-serif;text-decoration:none;cursor:pointer}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn:disabled{opacity:.55;cursor:not-allowed}.status{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#f8fbf9;white-space:pre-line}.status[hidden],[hidden]{display:none!important}.note{font-size:12px;color:var(--muted);margin:16px 0 0}.error{color:#9b2c2c}.success{color:#176b52}.identity{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.identity-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#f8fbf9}.identity-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase}.identity-value{font-weight:700;color:var(--ink);margin-top:4px;overflow-wrap:anywhere}.premium-promo{margin-top:20px;border:1px solid #efb6b6;border-radius:12px;padding:16px;background:#fff7f7}.premium-promo h2{font-size:19px;color:#a12626;margin:0 0 8px}.premium-promo p{margin:0 0 12px}.premium-promo ul{padding-left:20px;margin:8px 0 16px}.premium-promo li{margin:6px 0}.premium-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:0;background:#a12626;color:#fff;text-decoration:none;border-radius:9px;font:700 15px Arial,sans-serif;padding:10px 14px;cursor:pointer}
+@media(max-width:480px){.close-page{top:10px;right:10px;width:34px;height:34px}.wrap{padding:12px}.panel{padding:18px}h1{font-size:20px}}
+</style>
+<script src="/directory-message-inquiry.js?v=1" defer></script>
+</head>
+<body>
+<button type="button" id="closePageBtn" class="close-page" aria-label="Close / Return to WhatsApp" title="Close / Return to WhatsApp">×</button>
+<main class="wrap">
+<header class="brand"><img class="brand-logo" src="/assets/foundrysphere-logo.svg" alt="FoundrySphere logo"><div><div class="brand-name">FoundrySphere</div><div class="muted">India's Foundry Business Network</div></div></header>
+<section class="panel">
+<h1>Send an Inquiry</h1>
+<p id="introText">Checking your FoundrySphere membership securely…</p>
+<div class="identity"><div class="identity-card"><div class="identity-label">From</div><div class="identity-value" id="senderName">Verifying member…</div></div><div class="identity-card"><div class="identity-label">To</div><div class="identity-value" id="targetName">Selected company</div></div></div><div id="subjectContext" class="status" hidden></div><div id="targetPanel" class="status" hidden></div>
+<div id="resultPanel" class="status" hidden aria-live="polite"></div>
+<p id="closeFallback" class="note" hidden>You can now close this browser tab and return to your existing FoundrySphere WhatsApp chat.</p>
+<div id="visitorActions" class="actions" hidden>
+<button class="btn primary" id="joinFoundrySphereBtn" type="button">Join FoundrySphere</button>
+<button class="btn" id="visitorBackBtn" type="button">Back to Search Results</button>
+<button class="btn" id="closeInquiryBtn" type="button">Close / Return to WhatsApp</button>
+</div>
+<form id="inquiryForm" hidden>
+<div class="field"><label for="inquiryMessage">Your message to this company</label><textarea id="inquiryMessage" rows="5" maxlength="2000" required placeholder="Please describe your requirement or question (5–2000 characters)."></textarea></div>
+<div class="actions"><button class="btn primary" id="submitInquiryBtn" type="submit">Send Message</button></div>
+</form>
+<section id="premiumPromo" class="premium-promo" hidden><h2>Unlock More with Premium</h2><p>Build stronger business connections with enhanced access across FoundrySphere.</p><ul><li>View eligible company contact details, phone numbers and email addresses.</li><li>Connect directly with relevant businesses.</li><li>Discover business leads and matching opportunities.</li><li>Save searches and shortlist companies.</li></ul><button class="premium-link" id="explorePremiumBtn" type="button">Explore Premium Membership →</button><p class="note">Your Basic membership remains active if you choose not to upgrade.</p></section><div id="afterSubmitActions" class="actions" hidden>
+<button class="btn" id="backBtn" type="button">Back to Search</button>
+<button class="btn" id="returnWhatsAppAfterBtn" type="button">Return to WhatsApp</button>
+</div>
+<p class="note">Your membership is verified securely through your WhatsApp handoff and FoundrySphere records.</p>
+</section>
+</main>
+<script src="/global-close-button.js" defer></script>
+</body>
+</html>
