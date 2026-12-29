@@ -3,19 +3,19 @@
 var params=new URLSearchParams(window.location.search);
 var language=(params.get("lang")||params.get("language")||"en").toLowerCase();
 var inquiryVisitorMessages={
- en:"Please join FoundrySphere as a Free Basic Member before sending an inquiry.",
- hi:"संदेश भेजने से पहले कृपया FoundrySphere के Free Basic Member बनें।",
- mr:"संदेश पाठवण्यापूर्वी कृपया FoundrySphere चे Free Basic Member व्हा.",
- gu:"સંદેશ મોકલતા પહેલાં કૃપા કરીને FoundrySphere ના Free Basic Member બનો.",
- pa:"ਸੁਨੇਹਾ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ FoundrySphere ਦੇ Free Basic Member ਬਣੋ।",
- bn:"বার্তা পাঠানোর আগে অনুগ্রহ করে FoundrySphere-এর Free Basic Member হন।",
- ta:"செய்தி அனுப்புவதற்கு முன், FoundrySphere Free Basic Member ஆகுங்கள்.",
- te:"సందేశం పంపే ముందు FoundrySphere Free Basic Member అవ్వండి.",
- kn:"ಸಂದೇಶ ಕಳುಹಿಸುವ ಮೊದಲು FoundrySphere Free Basic Member ಆಗಿ.",
- ml:"സന്ദേശം അയയ്ക്കുന്നതിന് മുമ്പ് FoundrySphere Free Basic Member ആകുക."
+ en:"Please join FoundrySphere as a Verified Member before sending an inquiry.",
+ hi:"संदेश भेजने से पहले कृपया FoundrySphere के Verified Member बनें।",
+ mr:"संदेश पाठवण्यापूर्वी कृपया FoundrySphere चे Verified Member व्हा.",
+ gu:"સંદેશ મોકલતા પહેલાં કૃપા કરીને FoundrySphere ના Verified Member બનો.",
+ pa:"ਸੁਨੇਹਾ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ FoundrySphere ਦੇ Verified Member ਬਣੋ।",
+ bn:"বার্তা পাঠানোর আগে অনুগ্রহ করে FoundrySphere-এর Verified Member হন।",
+ ta:"செய்தி அனுப்புவதற்கு முன், FoundrySphere Verified Member ஆகுங்கள்.",
+ te:"సందేశం పంపే ముందు FoundrySphere Verified Member అవ్వండి.",
+ kn:"ಸಂದೇಶ ಕಳುಹಿಸುವ ಮೊದಲು FoundrySphere Verified Member ಆಗಿ.",
+ ml:"സന്ദേശം അയയ്ക്കുന്നതിന് മുമ്പ് FoundrySphere Verified Member ആകുക."
 };
 var visitorMessage=inquiryVisitorMessages[language]||inquiryVisitorMessages.en;
-function safeLocalPath(value){try{var u=new URL(value,window.location.origin);if(u.origin===window.location.origin&&u.pathname.startsWith("/"))return u.pathname+u.search+u.hash}catch(e){}return "/search-directory.html"}
+function safeLocalPath(value){try{var u=new URL(value,window.location.origin);if(u.origin===window.location.origin&&u.pathname.startsWith("/"))return u.pathname+u.search+u.hash}catch(e){}return "/directory.html"}
 var backTo=safeLocalPath(params.get("backTo")||"");
 var requestedWhatsAppReturn=params.get("whatsappReturn")||"";
 var sourceChannel=params.get("source")==="telegram"?"telegram":"whatsapp";
@@ -45,10 +45,10 @@ var backBtn=document.getElementById("backBtn");
 var returnAfterBtn=document.getElementById("returnWhatsAppAfterBtn");
 var senderMemberType="";
 function showMessage(text,kind){result.hidden=false;result.className="status"+(kind?" "+kind:"");result.textContent=text}
-async function request(url,options){var response=await fetch(url,Object.assign({headers:{"Accept":"application/json"}},options||{}));var data=await response.json().catch(function(){return {success:false,message:"Unexpected server response."}});if(!response.ok||data.success===false) {var error=new Error(data.message||"Request failed.");error.status=response.status;error.data=data;throw error}return data}
+async function request(url,options){var response=await fetch("https://app.foundrysphere.com"+url,Object.assign({headers:{"Accept":"application/json"}},options||{},{credentials:"include"}));var data=await response.json().catch(function(){return {success:false,message:"Unexpected server response."}});if(!response.ok||data.success===false) {var error=new Error(data.message||"Request failed.");error.status=response.status;error.data=data;throw error}return data}
 function showVisitor(){intro.textContent="";senderName.textContent="Visitor";targetNameLabel.textContent=targetName;showMessage(visitorMessage,"");visitorActions.hidden=false;joinBtn.hidden=false;joinBtn.textContent="Join FoundrySphere";document.getElementById("visitorBackBtn").hidden=false;closeInquiryBtn.hidden=false;closeInquiryBtn.textContent="Close";form.hidden=true;targetPanel.hidden=true}
 function showPending(){intro.textContent="Your FoundrySphere account needs attention.";showMessage("Membership status: PENDING / INACTIVE\nWe cannot confirm an active membership. Please return to WhatsApp and contact Help & Support. This account will not be treated as an active member.","error");visitorActions.hidden=false;joinBtn.hidden=true;document.getElementById("visitorBackBtn").hidden=true;closeInquiryBtn.hidden=false;closeInquiryBtn.textContent="Close";form.hidden=true}
-function showNotEligible(){intro.textContent="Your FoundrySphere account is active.";showMessage("Your account is active, but Search Directory inquiries are currently available only to active Company / Business Basic and Premium members. Your existing membership and other menus are unchanged. Please return to WhatsApp to continue using your available options.","error");visitorActions.hidden=false;joinBtn.hidden=true;document.getElementById("visitorBackBtn").hidden=true;closeInquiryBtn.hidden=false;closeInquiryBtn.textContent="Close";form.hidden=true}
+function showNotEligible(){intro.textContent="Your FoundrySphere account is active.";showMessage("Your account is active, but Search Directory inquiries are currently available only to active Company / Business Verified Members. Your existing membership and other menus are unchanged. Please return to WhatsApp to continue using your available options.","error");visitorActions.hidden=false;joinBtn.hidden=true;document.getElementById("visitorBackBtn").hidden=true;closeInquiryBtn.hidden=false;closeInquiryBtn.textContent="Close";form.hidden=true}
 async function init(){
  targetPanel.hidden=true;if(subject&&subjectContext){subjectContext.hidden=false;subjectContext.textContent="Regarding buying requirement: "+subject;}
  if(!targetId){showMessage("The selected company is missing. Please return to Search Directory and select a company again.","error");intro.textContent="Select a company to continue.";return}
@@ -106,7 +106,7 @@ async function openPremiumBenefitsInWhatsApp(){
  var endpoint=isCompany?"/api/notifications-dashboard/company-premium-benefits":"/api/notifications-dashboard/individual-premium-benefits";
  var memberLabel=isCompany?"Company":"Individual";
  try{
-  var response=await fetch(endpoint,{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Accept":"application/json","Content-Type":"application/json"},body:"{}"});
+  var response=await fetch("https://app.foundrysphere.com"+endpoint,{method:"POST",credentials:"include",cache:"no-store",headers:{"Accept":"application/json","Content-Type":"application/json"},body:"{}"});
   var data=await response.json().catch(function(){return {}});
   if(!response.ok||data.success!==true||data.sent!==true)throw new Error(data.message||"Unable to send "+memberLabel+" Premium benefits to WhatsApp. Please try again.");
   window.location.assign(whatsappReturn);
@@ -124,7 +124,7 @@ async function closeOrReturnToWhatsApp(){
  var closeButtons=[closeInquiryBtn,document.getElementById("closePageBtn"),returnAfterBtn].filter(Boolean);
  closeButtons.forEach(function(button){button.disabled=true});
  try{
-  var response=await fetch("https://app.foundrysphere.com/api/notifications-dashboard/return-to-whatsapp",{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Accept":"application/json","Content-Type":"application/json"},body:"{}"});
+  var response=await fetch("https://app.foundrysphere.com/api/notifications-dashboard/return-to-whatsapp",{method:"POST",credentials:"include",cache:"no-store",headers:{"Accept":"application/json","Content-Type":"application/json"},body:"{}"});
   var data=await response.json().catch(function(){return {}});
   if(!response.ok||data.success!==true||data.sent!==true) throw new Error(data.message||"FoundrySphere could not send the WhatsApp dashboard menu. Please try again.");
   if(note){note.hidden=false;note.textContent="Opening your existing FoundrySphere chat…"}
