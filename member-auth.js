@@ -7,7 +7,7 @@ const serviceGrid=document.querySelector("#leads-services .fs-services");
 const serviceHeading=document.querySelector("#leads-services .fs-heading h2"),serviceIntro=document.querySelector("#leads-services .fs-heading p");
 const guestCards=[
 ["🆓","Join Free","Register as a Company / Business or Individual Member and verify your mobile number.",APP+"/join-membership-type.html","Join Free ↗"],
-["🔎","Search Directory","Search companies, casting buyers, products and services across the FoundrySphere directory.",APP+"/search-directory.html","Search Directory ↗"],
+["🔎","Search Directory","Search companies, casting buyers, products and services across the FoundrySphere directory.","/directory.html","Search Directory ↗"],
 ["📝","Post Your Requirements","Post buying requirements, business opportunities, events or used machinery requirements.",APP+"/member-post-requirement.html","Post Requirement ↗"],
 ["📣","Latest Leads & Opportunities","Explore published requirements, business opportunities, events and used machinery leads.",APP+"/latest-leads-opportunities-visitor.html","Latest Leads ↗"],
 ["💬","Contact & Help","Contact FoundrySphere and get support.",APP+"/help-centre.html","Contact & Help ↗"]
