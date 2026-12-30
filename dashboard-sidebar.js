@@ -5,7 +5,7 @@ if(!section)return;
 const grid=section.querySelector(".fs-grid");
 const heading=section.querySelector(".fs-heading");
 if(!grid||!heading)return;
-let built=false;
+
 function makeShell(){
  const cards=Array.from(grid.querySelectorAll(".fs-card"));
  if(!cards.length)return;
