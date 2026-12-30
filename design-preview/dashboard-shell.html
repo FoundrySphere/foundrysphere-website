@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}.app{min-height:100vh;display:grid;grid-templ
   <header class="topbar">
     <button class="hamb" id="hamb" aria-label="Open navigation" aria-expanded="false">☰</button>
     <form class="search" onsubmit="event.preventDefault();showNotice('Search layout preview only — existing directory search remains unchanged.')"><input aria-label="Global search" placeholder="Search companies, products, services and requirements…"><button>Search</button></form>
-    <div class="top-actions"><button class="language">◎ &nbsp; English⌄</button><span aria-label="Notifications">♧</span><div class="profile"><div class="avatar">FS</div><div><strong id="profile-name">Visitor</strong><small id="profile-status">Public access</small><button id="profile-action" hidden style="border:0;background:none;padding:0;color:#1765a5;font-size:10px;font-weight:700">My Profile &amp; Settings</button></div></div></div>
+    <div class="top-actions"><button class="language">◎ &nbsp; English⌄</button><span aria-label="Notifications">♧</span><div class="profile"><div class="avatar">FS</div><div><strong id="profile-name">Visitor</strong><small id="profile-status">Public access</small></div></div></div>
   </header>
   <div class="content">
     <div class="crumb">FoundrySphere &nbsp; / &nbsp; <span id="crumb-current">Dashboard</span></div>
@@ -50,12 +50,28 @@ button{font:inherit;cursor:pointer}.app{min-height:100vh;display:grid;grid-templ
 </main>
 </div>
 <script>
-const visitor=[["＋","Join Free"],["⌕","Search Directory"],["✎","Post Your Requirements"],["◉","Latest Leads & Opportunities"],["?","Contact Us"]];
-const member=[["▣","Post Requirements & Manage"],["▤","All Leads & Manage My Leads"],["♧","Supplier Leads"],["⇄","Buyer-Seller Matching"],["▤","Customer Database"],["▥","Export & Intelligence Report"],["☆","Advertisement & Promotion"],["?","Help & Support"]];
+const visitor=[
+ ["＋","Join Free","https://app.foundrysphere.com/join-membership-type.html"],
+ ["⌕","Search Directory","/directory.html"],
+ ["✎","Post Your Requirements","https://app.foundrysphere.com/guest-requirement-posting.html"],
+ ["◉","Latest Leads & Opportunities","https://app.foundrysphere.com/latest-leads-opportunities-visitor.html"],
+ ["?","Contact Us","https://app.foundrysphere.com/help-centre.html"]
+];
+const member=[
+ ["◎","My Profile & Settings",null],
+ ["▣","Post Requirements & Manage","https://app.foundrysphere.com/member-post-requirement.html"],
+ ["▤","All Leads & Manage My Leads","https://app.foundrysphere.com/my-posts-updates.html"],
+ ["♧","Supplier Leads","https://app.foundrysphere.com/service-details.html?service=supplier-leads"],
+ ["⇄","Buyer-Seller Matching","https://app.foundrysphere.com/service-details.html?service=buyer-supplier-matching"],
+ ["▤","Customer Database","https://app.foundrysphere.com/service-details.html?service=verified-customer-database"],
+ ["▥","Export & Intelligence Report","https://app.foundrysphere.com/service-details.html?service=import-export-market-reports"],
+ ["☆","Advertisement & Promotion","https://app.foundrysphere.com/service-details.html?service=verified-supplier-promotion"],
+ ["?","Help & Support","https://app.foundrysphere.com/help-centre.html"]
+];
 const nav=document.getElementById("nav");let mode="visitor";
 function showNotice(message){document.getElementById("panel-copy").textContent=message;}
-function render(){const items=mode==="visitor"?visitor:member;nav.innerHTML=items.map((x,i)=>'<button type="button" class="" data-index="'+i+'"><span class="ico">'+x[0]+'</span><span>'+x[1]+'</span></button>').join("");document.getElementById("profile-name").textContent=mode==="visitor"?"Visitor":"Verified Member";document.getElementById("profile-status").textContent=mode==="visitor"?"Public access":"Verified Member";document.getElementById("profile-action").hidden=mode!=="member";document.getElementById("welcome-subtitle").textContent=mode==="visitor"?"Explore the directory, submit requirements and discover public opportunities.":"Manage your requirements, discover leads and access member services.";document.getElementById("quick").hidden=false;document.getElementById("placeholder").hidden=true;document.getElementById("workspace-title").textContent="Dashboard Overview";document.getElementById("panel-title").textContent=mode==="visitor"?"Your platform workspace":"Your member workspace";}
-nav.addEventListener("click",e=>{const b=e.target.closest("button[data-index]");if(!b)return;nav.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");const item=(mode==="visitor"?visitor:member)[Number(b.dataset.index)];document.getElementById("crumb-current").textContent=item[1];document.getElementById("workspace-title").textContent=item[1];document.getElementById("panel-title").textContent=item[1];document.getElementById("panel-copy").textContent="Design preview: this navigation item will retain its existing FoundrySphere destination, access checks and workflow.";document.getElementById("quick").hidden=true;document.getElementById("placeholder").hidden=false;document.getElementById("placeholder-icon").textContent=item[0];document.getElementById("placeholder-title").textContent=item[1];document.getElementById("placeholder-copy").textContent="Visual placeholder only. Existing content, forms, links, validation and submission behaviour will not be rewritten.";});
+function render(){const items=mode==="visitor"?visitor:member;nav.innerHTML=items.map((x,i)=>'<button type="button" class="" data-index="'+i+'"><span class="ico">'+x[0]+'</span><span>'+x[1]+'</span></button>').join("");document.getElementById("profile-name").textContent=mode==="visitor"?"Visitor":"Verified Member";document.getElementById("profile-status").textContent=mode==="visitor"?"Public access":"Verified Member";document.getElementById("welcome-subtitle").textContent=mode==="visitor"?"Explore the directory, submit requirements and discover public opportunities.":"Manage your requirements, discover leads and access member services.";document.getElementById("quick").hidden=false;document.getElementById("placeholder").hidden=true;document.getElementById("workspace-title").textContent="Dashboard Overview";document.getElementById("panel-title").textContent=mode==="visitor"?"Your platform workspace":"Your member workspace";}
+nav.addEventListener("click",e=>{const b=e.target.closest("button[data-index]");if(!b)return;const item=(mode==="visitor"?visitor:member)[Number(b.dataset.index)];if(item[2]){document.getElementById("panel-copy").textContent="Opening the existing FoundrySphere destination…";window.location.href=item[2];return;}nav.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("crumb-current").textContent=item[1];document.getElementById("workspace-title").textContent=item[1];document.getElementById("panel-title").textContent=item[1];document.getElementById("panel-copy").textContent="The existing My Profile & Settings modal and its Update Profile / Update Mobile Number actions must be retained exactly in the production integration.";document.getElementById("quick").hidden=true;document.getElementById("placeholder").hidden=false;document.getElementById("placeholder-icon").textContent=item[0];document.getElementById("placeholder-title").textContent=item[1];document.getElementById("placeholder-copy").textContent="Preview placeholder only. Existing secure profile actions are not reimplemented here.";});
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("crumb-current").textContent="Dashboard";render();}));
 document.getElementById("hamb").addEventListener("click",()=>{const open=document.getElementById("sidebar").classList.toggle("open");document.getElementById("hamb").setAttribute("aria-expanded",String(open));});
 render();
