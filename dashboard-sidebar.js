@@ -5,10 +5,12 @@ if(!section)return;
 const grid=section.querySelector(".fs-grid");
 const heading=section.querySelector(".fs-heading");
 if(!grid||!heading)return;
-
 function makeShell(){
  const cards=Array.from(grid.querySelectorAll(".fs-card"));
  if(!cards.length)return;
+ const previous=section.querySelector(".fs-dashboard-shell");
+ if(previous)previous.remove();
+ grid.hidden=false;grid.removeAttribute("aria-hidden");
  const member=cards.some(card=>/Post Requirements & Manage/.test(card.textContent||""));
  const shell=document.createElement("div");
  shell.className="fs-dashboard-shell";
@@ -23,12 +25,14 @@ function makeShell(){
   if(!source)return;
   const link=document.createElement("a");
   link.href=source.href;
-  link.innerHTML='<span class="fs-dashboard-icon">'+(card.querySelector(".fs-icon")?.textContent||"•")+'</span><span>'+((card.querySelector("h3")?.textContent||source.textContent).trim().replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])))+'</span>';
-  nav.appendChild(link);
+  const icon=card.querySelector(".fs-icon")?.textContent||"•";
+  const label=(card.querySelector("h3")?.textContent||source.textContent).trim();
+  const iconNode=document.createElement("span");iconNode.className="fs-dashboard-icon";iconNode.textContent=icon;
+  const labelNode=document.createElement("span");labelNode.textContent=label;
+  link.append(iconNode,labelNode);nav.appendChild(link);
  });
  heading.insertAdjacentElement("afterend",shell);
- grid.hidden=true;
- grid.setAttribute("aria-hidden","true");
+ grid.hidden=true;grid.setAttribute("aria-hidden","true");
  const toggle=shell.querySelector(".fs-dashboard-toggle");
  toggle.addEventListener("click",()=>{
   const open=shell.classList.toggle("fs-dashboard-open");
@@ -43,11 +47,9 @@ function makeShell(){
    toggle.textContent="☰ Menu";
   }
  });
- built=true;
 }
 const observer=new MutationObserver(()=>{
- if(!built&&grid.querySelector(".fs-card"))makeShell();
+ if(grid.querySelector(".fs-card"))makeShell();
 });
-observer.observe(grid,{childList:true,subtree:true});
-if(grid.querySelector(".fs-card"))makeShell();
+observer.observe(grid,{childList:true});
 })();
