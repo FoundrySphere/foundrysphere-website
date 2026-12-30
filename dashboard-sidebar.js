@@ -41,6 +41,23 @@ function makeShell(){
  });
  const frame=shell.querySelector(".fs-dashboard-frame");
  const empty=shell.querySelector(".fs-dashboard-workspace-empty");
+ frame.addEventListener("load",()=>{
+  try{
+   const target=frame.contentWindow;
+   if(target)target.postMessage({type:"FS_DASHBOARD_REQUEST_HEIGHT"},"https://app.foundrysphere.com");
+  }catch(_){}
+ });
+ window.addEventListener("message",event=>{
+  if(event.origin!=="https://app.foundrysphere.com"||event.source!==frame.contentWindow)return;
+  const data=event.data||{};
+  if(data.type!=="FS_DASHBOARD_CONTENT_HEIGHT")return;
+  const height=Number(data.height);
+  if(!Number.isFinite(height)||height<300||height>20000)return;
+  frame.style.height=height+"px";
+  frame.style.minHeight=height+"px";
+  frame.style.flexBasis=height+"px";
+ });
+
  function allowedDashboardUrl(value){
   try{
    const url=new URL(value,window.location.href);
