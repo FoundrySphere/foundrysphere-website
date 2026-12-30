@@ -55,3 +55,13 @@
  .fs-dashboard-workspace{min-height:0}
  .fs-dashboard-frame{height:calc(100vh - 170px);min-height:520px}
 }
+
+/* The iframe reports its document height; the outer page owns the only scrollbar. */
+.fs-dashboard-shell{align-items:stretch}
+.fs-dashboard-sidebar{position:static;align-self:stretch;height:auto;min-height:100%}
+.fs-dashboard-workspace{align-self:stretch;min-height:0;overflow:visible}
+.fs-dashboard-frame{height:700px;min-height:700px;flex:0 0 auto;overflow:hidden}
+@media(max-width:760px){
+ .fs-dashboard-sidebar{position:static;align-self:stretch;height:auto;min-height:0}
+ .fs-dashboard-frame{height:700px;min-height:700px}
+}
