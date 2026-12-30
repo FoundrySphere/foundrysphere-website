@@ -44,26 +44,14 @@
 
 .fs-dashboard-frame[hidden]{display:none!important}
 
-/* Full-page workspace: let the outer dashboard document own scrolling. */
-.fs-dashboard-workspace{
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-  background:transparent;
-}
-.fs-dashboard-frame{
-  height:5000px;
-  min-height:5000px;
-  flex:0 0 5000px;
-  overflow:hidden;
-  scrollbar-width:none;
-}
-.fs-dashboard-frame::-webkit-scrollbar{display:none}
+
+/* Keep the navigation panel content-sized; never stretch it to iframe height. */
+.fs-dashboard-shell{align-items:start}
+.fs-dashboard-sidebar{align-self:start;height:max-content;min-height:0;position:sticky;top:176px}
+.fs-dashboard-workspace{align-self:start;min-height:0;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent}
+.fs-dashboard-frame{display:block;width:100%;height:calc(100vh - 180px);min-height:560px;max-height:none;flex:0 0 auto;border:0;background:#fff;overflow:auto}
 @media(max-width:760px){
-  .fs-dashboard-frame{
-    height:5000px;
-    min-height:5000px;
-    flex-basis:5000px;
-  }
+ .fs-dashboard-sidebar{position:static;height:auto}
+ .fs-dashboard-workspace{min-height:0}
+ .fs-dashboard-frame{height:calc(100vh - 170px);min-height:520px}
 }
