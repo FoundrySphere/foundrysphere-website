@@ -51,7 +51,7 @@ function makeShell(){
  }
  function showPage(value,writeHistory){
   const url=allowedDashboardUrl(value);if(!url)return;
-  frame.src=url.href;empty.hidden=true;
+  frame.src=url.href;frame.hidden=false;empty.hidden=true;
   nav.querySelectorAll("a").forEach(item=>item.classList.toggle("is-active",item.href===url.href));
   if(writeHistory){
    const route="#dashboard="+encodeURIComponent(url.href);
@@ -75,10 +75,12 @@ function makeShell(){
    toggle.textContent="☰ Menu";
   }
  });
- if(!window.__fsDashboardHistoryBound){
-  window.__fsDashboardHistoryBound=true;
-  window.addEventListener("popstate",()=>{const match=window.location.hash.match(/^#dashboard=(.+)$/);if(match){try{showPage(decodeURIComponent(match[1]),false);}catch(_){}}else{frame.removeAttribute("src");empty.hidden=false;nav.querySelectorAll("a").forEach(item=>item.classList.remove("is-active"));}});
- }
+ window.addEventListener("popstate",()=>{
+  if(!shell.isConnected)return;
+  const match=window.location.hash.match(/^#dashboard=(.+)$/);
+  if(match){try{showPage(decodeURIComponent(match[1]),false);}catch(_){}}
+  else{frame.removeAttribute("src");frame.hidden=true;empty.hidden=false;nav.querySelectorAll("a").forEach(item=>item.classList.remove("is-active"));}
+ });
  restoreFromLocation();
 }
 const observer=new MutationObserver(()=>{
