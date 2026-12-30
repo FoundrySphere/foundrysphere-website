@@ -30,3 +30,14 @@
 
 /* The source service cards are represented in the sidebar; prevent the original grid from reappearing below it. */
 #platform .fs-grid[hidden]{display:none!important}
+
+/* Single-tab content workspace */
+.fs-dashboard-workspace{display:flex;flex-direction:column;overflow:hidden;padding:0;min-height:620px}
+.fs-dashboard-workspace-empty{padding:clamp(20px,3vw,34px)}
+.fs-dashboard-workspace-empty[hidden]{display:none!important}
+.fs-dashboard-frame{display:block;width:100%;height:calc(100vh - 190px);min-height:620px;border:0;background:#fff;flex:1 1 auto}
+.fs-dashboard-nav a.is-active{background:#ffffff24;color:#fff;box-shadow:inset 3px 0 #f28c28}
+@media(max-width:760px){
+ .fs-dashboard-workspace{min-height:70vh}
+ .fs-dashboard-frame{height:calc(100vh - 220px);min-height:68vh}
+}
