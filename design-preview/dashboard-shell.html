@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoundrySphere — Dashboard Shell Preview</title>
+<style>
+:root{--navy:#071a35;--navy2:#0d2b50;--blue:#1765a5;--orange:#f47721;--ink:#172943;--muted:#64748b;--paper:#f3f6fb;--line:#e1e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+button{font:inherit;cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,var(--navy),#0b2445);color:#e8f0fb;padding:20px 14px;display:flex;flex-direction:column;min-height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 20px;border-bottom:1px solid #ffffff20}.brand img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:10px}.brand strong{font-size:18px;letter-spacing:-.4px}.brand small{display:block;color:#aebfd4;font-size:9px;letter-spacing:1.2px}
+.mode{display:flex;gap:6px;padding:14px 4px}.mode button{flex:1;border:1px solid #ffffff30;background:#ffffff0d;color:#dbe7f5;border-radius:8px;padding:8px 5px;font-size:11px}.mode button.active{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.nav-label{padding:13px 10px 7px;color:#91a8c5;font-size:10px;text-transform:uppercase;letter-spacing:1.1px}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:11px;text-align:left;width:100%;border:0;background:transparent;color:#d7e3f2;padding:11px 12px;border-radius:9px;font-weight:600}.nav button:hover{background:#ffffff12}.nav button.active{background:linear-gradient(100deg,#f47721,#f28a24);color:#fff;box-shadow:0 7px 16px #f4772130}.nav .ico{width:20px;text-align:center;font-size:17px}.side-foot{margin-top:auto;border:1px solid #ffffff25;border-radius:12px;padding:13px;background:#ffffff0a;color:#c9d7e8;font-size:12px}.side-foot b{display:block;color:white;margin-bottom:3px}
+.main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px;position:sticky;top:0;z-index:5}.hamb{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px}.search{flex:1;display:flex;max-width:700px}.search input{width:100%;border:1px solid #d7e0eb;border-radius:9px 0 0 9px;padding:12px 14px;outline:none}.search button{border:0;background:var(--orange);color:white;font-weight:700;padding:0 18px;border-radius:0 9px 9px 0}.top-actions{margin-left:auto;display:flex;align-items:center;gap:15px}.language{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff}.profile{display:flex;align-items:center;gap:9px}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#e7eef8;color:var(--navy);font-weight:800}.profile strong{display:block;font-size:12px}.profile small{display:block;color:#16804e;font-size:10px}
+.content{padding:24px 28px 40px;max-width:1600px;margin:auto}.crumb{font-size:12px;color:var(--muted);margin-bottom:13px}.welcome{border-radius:16px;background:linear-gradient(110deg,#071a35,#174b7a);color:#fff;padding:25px 28px;position:relative;overflow:hidden}.welcome:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff25;border-radius:50%;right:7%;top:-120px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}.welcome h1{font-size:26px;margin:0 0 5px;letter-spacing:-.6px}.welcome p{margin:0;color:#c8d8e9}.eyebrow{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#ffbd86;font-weight:800;margin-bottom:8px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.section-head h2{font-size:18px;margin:0;color:var(--navy)}.tag{font-size:10px;color:#a34d0a;background:#fff1e6;border:1px solid #ffdec3;border-radius:30px;padding:5px 9px;font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 6px 20px #071a3508}.panel h3{margin:0 0 6px;font-size:16px}.panel p{margin:0;color:var(--muted)}.placeholder{min-height:200px;display:grid;place-items:center;text-align:center;border:1px dashed #cbd7e5;border-radius:10px;background:#fbfcfe;margin-top:14px;padding:20px}.placeholder .big{font-size:28px;margin-bottom:6px}.placeholder b{display:block;color:var(--navy);margin-bottom:4px}.placeholder span{font-size:12px;color:var(--muted);max-width:430px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}.quick article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.quick b{display:block;margin:5px 0;color:var(--navy)}.quick span{font-size:12px;color:var(--muted)}
+.note{font-size:11px;color:#718096;margin-top:14px}
+@media(max-width:900px){.app{grid-template-columns:220px minmax(0,1fr)}.topbar{padding:0 18px}.content{padding:20px 18px}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.app{display:block}.sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:275px;min-height:100dvh;transform:translateX(-102%);transition:transform .22s ease;box-shadow:15px 0 40px #071a3550}.sidebar.open{transform:translateX(0)}.hamb{display:block}.topbar{height:62px;padding:0 12px;gap:9px}.search input{min-width:0;padding:10px;font-size:12px}.search button{padding:0 11px;font-size:12px}.language{display:none}.profile strong{font-size:11px}.profile small{font-size:9px}.content{padding:16px 12px 28px}.welcome{padding:20px}.welcome h1{font-size:21px}.quick{grid-template-columns:1fr}.section-head h2{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><img src="../assets/foundrysphere-final-logo.png" alt="FoundrySphere logo"><div><strong>FoundrySphere</strong><small>CONNECT · SOURCE · GROW</small></div></div>
+  <div class="mode" aria-label="Preview dashboard mode"><button class="active" data-mode="visitor">Visitor</button><button data-mode="member">Verified Member</button></div>
+  <div class="nav-label">Workspace navigation</div>
+  <nav class="nav" id="nav" aria-label="Dashboard navigation"></nav>
+  <div class="side-foot"><b>India’s Foundry Network</b>Connected to the World.</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <button class="hamb" id="hamb" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <form class="search" onsubmit="event.preventDefault();showNotice('Search layout preview only — existing directory search remains unchanged.')"><input aria-label="Global search" placeholder="Search companies, products, services and requirements…"><button>Search</button></form>
+    <div class="top-actions"><button class="language">◎ &nbsp; English⌄</button><span aria-label="Notifications">♧</span><div class="profile"><div class="avatar">FS</div><div><strong id="profile-name">Visitor</strong><small id="profile-status">Public access</small></div></div></div>
+  </header>
+  <div class="content">
+    <div class="crumb">FoundrySphere &nbsp; / &nbsp; <span id="crumb-current">Dashboard</span></div>
+    <section class="welcome"><div class="eyebrow">Global B2B platform · Foundry & allied industries</div><h1 id="welcome-title">Welcome to FoundrySphere</h1><p id="welcome-subtitle">Connect with buyers and suppliers. Discover industrial opportunities across India and global markets.</p></section>
+    <div class="section-head"><h2 id="workspace-title">Dashboard Overview</h2><span class="tag">UI PREVIEW ONLY</span></div>
+    <section class="panel"><h3 id="panel-title">Your platform workspace</h3><p id="panel-copy">Choose an option from the left navigation. The existing destination and workflow will be retained during implementation.</p>
+      <div class="quick" id="quick"><article><div>🔎</div><b>Directory discovery</b><span>Existing directory page and filters.</span></article><article><div>📝</div><b>Requirement posting</b><span>Existing forms, fields and validations.</span></article><article><div>🤝</div><b>Business connections</b><span>Existing lead and matching services.</span></article></div>
+      <div class="placeholder" id="placeholder" hidden><div><div class="big" id="placeholder-icon">📄</div><b id="placeholder-title">Selected section</b><span id="placeholder-copy">This is a visual placeholder. The existing page will remain the source of functionality.</span></div></div>
+    </section>
+    <p class="note">Prototype only. No live forms, member data, API calls, payments, or production routes are connected.</p>
+  </div>
+</main>
+</div>
+<script>
+const visitor=[["⌂","Dashboard"],["＋","Join Free"],["⌕","Search Directory"],["✎","Post Your Requirements"],["◉","Latest Leads & Opportunities"],["?","Contact Us"]];
+const member=[["⌂","Dashboard"],["▣","Post Requirements & Manage"],["▤","All Leads & Manage My Leads"],["♧","Supplier Leads"],["⇄","Buyer-Seller Matching"],["▤","Customer Database"],["▥","Export & Intelligence Report"],["☆","Advertisement & Promotion"],["?","Help & Support"]];
+const nav=document.getElementById("nav");let mode="visitor";
+function showNotice(message){document.getElementById("panel-copy").textContent=message;}
+function render(){const items=mode==="visitor"?visitor:member;nav.innerHTML=items.map((x,i)=>'<button type="button" class="'+(i===0?"active":"")+'" data-index="'+i+'"><span class="ico">'+x[0]+'</span><span>'+x[1]+'</span></button>').join("");document.getElementById("profile-name").textContent=mode==="visitor"?"Visitor":"Verified Member";document.getElementById("profile-status").textContent=mode==="visitor"?"Public access":"Member access";document.getElementById("welcome-subtitle").textContent=mode==="visitor"?"Explore the directory, submit requirements and discover public opportunities.":"Manage your requirements, discover leads and access member services.";document.getElementById("quick").hidden=false;document.getElementById("placeholder").hidden=true;document.getElementById("workspace-title").textContent="Dashboard Overview";document.getElementById("panel-title").textContent=mode==="visitor"?"Your platform workspace":"Your member workspace";}
+nav.addEventListener("click",e=>{const b=e.target.closest("button[data-index]");if(!b)return;nav.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");const item=(mode==="visitor"?visitor:member)[Number(b.dataset.index)];document.getElementById("crumb-current").textContent=item[1];document.getElementById("workspace-title").textContent=item[1];document.getElementById("panel-title").textContent=item[1];document.getElementById("panel-copy").textContent="Design preview: this navigation item will retain its existing FoundrySphere destination, access checks and workflow.";document.getElementById("quick").hidden=true;document.getElementById("placeholder").hidden=false;document.getElementById("placeholder-icon").textContent=item[0];document.getElementById("placeholder-title").textContent=item[1];document.getElementById("placeholder-copy").textContent="Visual placeholder only. Existing content, forms, links, validation and submission behaviour will not be rewritten.";});
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("crumb-current").textContent="Dashboard";render();}));
+document.getElementById("hamb").addEventListener("click",()=>{const open=document.getElementById("sidebar").classList.toggle("open");document.getElementById("hamb").setAttribute("aria-expanded",String(open));});
+render();
+</script>
+</body></html>
