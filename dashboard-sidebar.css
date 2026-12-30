@@ -1,0 +1,29 @@
+/* FoundrySphere dashboard sidebar — presentation layer only */
+.fs-dashboard-shell{display:grid;grid-template-columns:264px minmax(0,1fr);gap:22px;align-items:stretch;margin-top:22px}
+.fs-dashboard-sidebar{background:linear-gradient(165deg,#07182e,#123b63);color:#fff;border-radius:18px;padding:18px 12px;min-height:430px;box-shadow:0 16px 38px #07182e20}
+.fs-dashboard-brand{padding:8px 12px 18px;border-bottom:1px solid #ffffff25;margin-bottom:12px}
+.fs-dashboard-brand strong{display:block;font-size:16px;letter-spacing:.2px}
+.fs-dashboard-brand span{display:block;color:#bfd0e4;font-size:11px;margin-top:3px}
+.fs-dashboard-nav{display:grid;gap:5px}
+.fs-dashboard-nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:#e6effa;text-decoration:none;font-size:13px;font-weight:650;line-height:1.35;transition:background .16s ease,color .16s ease}
+.fs-dashboard-nav a:hover,.fs-dashboard-nav a:focus-visible{background:#ffffff19;color:#fff;outline:2px solid #ff9b3d;outline-offset:1px}
+.fs-dashboard-nav .fs-dashboard-icon{width:25px;flex:0 0 25px;text-align:center;font-size:17px}
+.fs-dashboard-nav .fs-dashboard-profile{background:#ffffff16;color:#fff}
+.fs-dashboard-workspace{min-width:0;background:linear-gradient(145deg,#fff,#f6f9fd);border:1px solid #dce6f1;border-radius:18px;padding:clamp(20px,3vw,34px);min-height:430px;box-shadow:0 12px 30px #07182e0b}
+.fs-dashboard-workspace h2{margin:0 0 8px;color:#102d50;font-size:clamp(22px,3vw,30px);font-weight:850}
+.fs-dashboard-workspace>p{margin:0;color:#5e738b;line-height:1.65;font-size:14px;max-width:680px}
+.fs-dashboard-welcome{margin-top:26px;padding:20px;border:1px solid #e0e8f2;border-radius:14px;background:#fff}
+.fs-dashboard-welcome strong{display:block;color:#173657;font-size:15px;margin-bottom:6px}
+.fs-dashboard-welcome p{margin:0;color:#667b91;font-size:13px;line-height:1.65}
+.fs-dashboard-menu-count{display:inline-flex;margin-top:18px;padding:7px 11px;border-radius:999px;background:#fff1e5;color:#a94e0d;font-size:11px;font-weight:800}
+.fs-dashboard-mobilebar{display:none}
+@media(max-width:760px){
+ .fs-dashboard-shell{grid-template-columns:minmax(0,1fr);gap:12px}
+ .fs-dashboard-mobilebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+ .fs-dashboard-toggle{border:1px solid #d7e1ed;background:#fff;color:#173657;border-radius:9px;padding:9px 12px;font-weight:800}
+ .fs-dashboard-sidebar{display:none;min-height:0;padding:12px}
+ .fs-dashboard-shell.fs-dashboard-open .fs-dashboard-sidebar{display:block}
+ .fs-dashboard-nav{grid-template-columns:1fr}
+ .fs-dashboard-workspace{min-height:260px}
+}
+@media(min-width:761px){.fs-dashboard-shell{grid-template-columns:264px minmax(0,1fr)}}
