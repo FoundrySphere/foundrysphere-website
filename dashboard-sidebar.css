@@ -41,3 +41,5 @@
  .fs-dashboard-workspace{min-height:70vh}
  .fs-dashboard-frame{height:calc(100vh - 220px);min-height:68vh}
 }
+
+.fs-dashboard-frame[hidden]{display:none!important}
