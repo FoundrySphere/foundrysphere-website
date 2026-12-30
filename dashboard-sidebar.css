@@ -27,3 +27,6 @@
  .fs-dashboard-workspace{min-height:260px}
 }
 @media(min-width:761px){.fs-dashboard-shell{grid-template-columns:264px minmax(0,1fr)}}
+
+/* The source service cards are represented in the sidebar; prevent the original grid from reappearing below it. */
+#platform .fs-grid[hidden]{display:none!important}
