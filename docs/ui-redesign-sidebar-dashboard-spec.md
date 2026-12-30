@@ -30,7 +30,7 @@ Introduce an international B2B SaaS-style dashboard presentation using a persist
 7. Advertisement & Promotion
 8. Help & Support
 
-The existing My Profile & Settings entry/action and its current eligibility/priority rules must remain unchanged. Confirm its exact presentation in the live member flow before any UI implementation.
+The existing My Profile & Settings action must appear first for Verified Members, followed by the 8 existing member services. Preserve its current eligibility/priority rules and the original secure modal with Update Profile and Update Mobile Number actions. The standalone prototype uses a clearly documented non-functional placeholder for this secure action.
 
 ## Navigation and content behaviour
 - Keep every existing href, route, query parameter, API call, form action, and auth guard unchanged.
@@ -58,3 +58,4 @@ The existing My Profile & Settings entry/action and its current eligibility/prio
 - Limit changes to presentation files.
 - Review diffs to confirm no route, href, API, form, field, or business-logic changes.
 - Never merge or deploy without explicit owner approval.
+\n\n## Audited route map\nSee `docs/dashboard-sidebar-route-map.md` for the exact existing destinations and repository existence checks.\n
