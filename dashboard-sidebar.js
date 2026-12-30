@@ -14,7 +14,7 @@ function makeShell(){
  const member=cards.some(card=>/Post Requirements & Manage/.test(card.textContent||""));
  const shell=document.createElement("div");
  shell.className="fs-dashboard-shell";
- shell.innerHTML='<div class="fs-dashboard-mobilebar"><strong>FoundrySphere Dashboard</strong><button type="button" class="fs-dashboard-toggle" aria-expanded="false">☰ Menu</button></div><aside class="fs-dashboard-sidebar" aria-label="Dashboard navigation"><div class="fs-dashboard-brand"><strong>FoundrySphere</strong><span>CONNECT · SOURCE · GROW</span></div><nav class="fs-dashboard-nav"></nav></aside><main class="fs-dashboard-workspace" aria-live="polite"><h2>Welcome to FoundrySphere</h2><p>Your dashboard brings the approved platform services together. Select an item from the navigation to continue to its existing page.</p><div class="fs-dashboard-welcome"><strong>One connected foundry network</strong><p>Use the menu to search the directory, post requirements, review opportunities and access member services. Existing account verification and service permissions continue to apply.</p></div></main>';
+ shell.innerHTML='<div class="fs-dashboard-mobilebar"><strong>FoundrySphere Dashboard</strong><button type="button" class="fs-dashboard-toggle" aria-expanded="false">☰ Menu</button></div><aside class="fs-dashboard-sidebar" aria-label="Dashboard navigation"><div class="fs-dashboard-brand"><strong>FoundrySphere</strong><span>CONNECT · SOURCE · GROW</span></div><nav class="fs-dashboard-nav"></nav></aside><main class="fs-dashboard-workspace" aria-live="polite"><div class="fs-dashboard-workspace-empty"><h2>Welcome to FoundrySphere</h2><p>Select a service from the menu. The selected page will open here without leaving this browser tab.</p><div class="fs-dashboard-welcome"><strong>One connected foundry network</strong><p>Your existing account verification, service permissions and workflows continue to apply.</p></div></div><iframe class="fs-dashboard-frame" hidden title="FoundrySphere dashboard content" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="payment"></iframe></main>';
  const nav=shell.querySelector(".fs-dashboard-nav");
  if(member){
   const profile=document.querySelector("#fs-member-auth .fs-profile-settings-link");
@@ -39,14 +39,49 @@ function makeShell(){
   toggle.setAttribute("aria-expanded",String(open));
   toggle.textContent=open?"✕ Close":"☰ Menu";
  });
+ const frame=shell.querySelector(".fs-dashboard-frame");
+ const empty=shell.querySelector(".fs-dashboard-workspace-empty");
+ function allowedDashboardUrl(value){
+  try{
+   const url=new URL(value,window.location.href);
+   const host=url.hostname.toLowerCase();
+   if(url.protocol!=="https:"||!(host==="foundrysphere.com"||host.endsWith(".foundrysphere.com")))return null;
+   return url;
+  }catch(_){return null;}
+ }
+ function showPage(value,writeHistory){
+  const url=allowedDashboardUrl(value);if(!url)return;
+  frame.src=url.href;frame.hidden=false;empty.hidden=true;
+  nav.querySelectorAll("a").forEach(item=>item.classList.toggle("is-active",item.href===url.href));
+  if(writeHistory){
+   const route="#dashboard="+encodeURIComponent(url.href);
+   if(window.location.hash!==route)window.history.pushState({dashboardUrl:url.href},"",route);
+  }
+ }
+ function restoreFromLocation(){
+  const match=window.location.hash.match(/^#dashboard=(.+)$/);
+  if(!match)return;
+  try{showPage(decodeURIComponent(match[1]),false);}catch(_){}
+ }
  nav.addEventListener("click",event=>{
   const link=event.target.closest("a");
-  if(link&&window.matchMedia("(max-width:760px)").matches){
+  if(!link)return;
+  if(link.classList.contains("fs-profile-settings-link"))return;
+  event.preventDefault();
+  showPage(link.href,true);
+  if(window.matchMedia("(max-width:760px)").matches){
    shell.classList.remove("fs-dashboard-open");
    toggle.setAttribute("aria-expanded","false");
    toggle.textContent="☰ Menu";
   }
  });
+ window.addEventListener("popstate",()=>{
+  if(!shell.isConnected)return;
+  const match=window.location.hash.match(/^#dashboard=(.+)$/);
+  if(match){try{showPage(decodeURIComponent(match[1]),false);}catch(_){}}
+  else{frame.removeAttribute("src");frame.hidden=true;empty.hidden=false;nav.querySelectorAll("a").forEach(item=>item.classList.remove("is-active"));}
+ });
+ restoreFromLocation();
 }
 const observer=new MutationObserver(()=>{
  if(grid.querySelector(".fs-card"))makeShell();
