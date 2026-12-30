@@ -43,3 +43,27 @@
 }
 
 .fs-dashboard-frame[hidden]{display:none!important}
+
+/* Full-page workspace: let the outer dashboard document own scrolling. */
+.fs-dashboard-workspace{
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+}
+.fs-dashboard-frame{
+  height:5000px;
+  min-height:5000px;
+  flex:0 0 5000px;
+  overflow:hidden;
+  scrollbar-width:none;
+}
+.fs-dashboard-frame::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+  .fs-dashboard-frame{
+    height:5000px;
+    min-height:5000px;
+    flex-basis:5000px;
+  }
+}
