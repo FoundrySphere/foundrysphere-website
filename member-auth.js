@@ -13,7 +13,7 @@ const guestCards=[
 ["💬","Contact Us","Contact FoundrySphere and get support.",APP+"/help-centre.html","Contact Us ↗"]
 ];
 const memberCards=[
-["📝","Post Requirements & Manage","Post buying requirements, business opportunities, events or used machinery and manage the posting workflow.",APP+"/member-post-requirement.html","Post Requirements ↗"],
+["📝","Post Requirements & Manage","Post buying requirements, business opportunities, events or used machinery and manage the posting workflow.",APP+"/website-service-menu.html?type=post&role=member&channel=website","Post Requirements ↗"],
 ["📋","All Leads & Manage My Leads","View available leads and manage your own posted requirements.",APP+"/my-posts-updates.html","Manage My Leads ↗"],
 ["🏷️","Supplier Leads","Discover supplier leads relevant to your sourcing requirements.",APP+"/service-details.html?service=supplier-leads","Supplier Leads ↗"],
 ["🤝","Buyer-Seller Matching","Get matched with relevant buyers and suppliers.",APP+"/service-details.html?service=buyer-supplier-matching","Buyer-Seller Matching ↗"],
