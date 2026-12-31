@@ -68,6 +68,10 @@ function makeShell(){
  }
  function showPage(value,writeHistory){
   const url=allowedDashboardUrl(value);if(!url)return;
+  // sessionStorage is origin-scoped: the public website and app subdomain do not share it.
+  // Explicitly mark every app iframe navigation as website-origin so app pages never
+  // fall back to WhatsApp menus, messages, or return links.
+  if(url.hostname.toLowerCase()==="app.foundrysphere.com")url.searchParams.set("channel","website");
   frame.src=url.href;frame.hidden=false;empty.hidden=true;
   nav.querySelectorAll("a").forEach(item=>item.classList.toggle("is-active",item.href===url.href));
   if(writeHistory){
